@@ -51,6 +51,21 @@ WinShengFpcEngine.dll ≥ 100 KB 且 前两字节为 'MZ'  → 正常
 
 > 该问题只影响「关于」页的配图，不列入同步阻塞项。
 
+
+### 本仓库已自动处理（v1.8.1 安装包起）
+
+`installer-pack/scripts/WinShengInit.ps1` 新增 **STEP5H_OEMINFO**：首次开机/更新时
+
+1. 生成 `C:\Windows\System32\oem\sheng.bmp`（400×200，渐变底 + 机型文字）
+2. 写入 `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\OEMInformation`
+   （`Manufacturer` / `Model` / `Logo` / `SupportHours`）
+
+- 日志：`C:\WinSheng\logs\` 中出现 `STEP5H_OEMINFO_OK`
+- **禁用方法**：创建空文件 `C:\WinSheng\oem_info.disable` 后再运行安装/更新，该步骤会跳过
+- 已存在的 `sheng.bmp` 不会被覆盖（想换图请先删除再更新）
+
+> 安装包 sha256 已更新为 `433ee05397ea48638ad80ef85ce70b06c4fbc0c07b823bbfe587ac9929d849c7`。
+
 ## 3. 同步策略（写入 playbook）
 
 - 上游发布后先看指纹驱动：`FpcFingerprint/WinShengFpcEngine.dll` 大小是否正常

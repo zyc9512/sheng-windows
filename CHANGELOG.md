@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-14 · 安装包加入 OEM 设备图自动注入（可选）
+
+- `WinShengInit.ps1` 新增 **STEP5H_OEMINFO**：生成 `C:\Windows\System32\oem\sheng.bmp`
+  并写 `OEMInformation`（Manufacturer/Model/Logo/SupportHours），修复 Settings「关于」页空白/黑图
+- 可选开关：存在 `C:\WinSheng\oem_info.disable` 时跳过；已有 `sheng.bmp` 不覆盖
+- 安装包重传：`sheng-windows-installer-v1.8.1-zh.zip` sha256 `433ee05397ea48638ad80ef85ce70b06c4fbc0c07b823bbfe587ac9929d849c7`
+- `docs/18` 增加自动处理与禁用说明；`docs/16` §0 哈希同步
+
 ## 2026-12-14 · v1.9.0 暂缓同步（记录已知问题）
 
 - 上游 v1.9.0 **暂不同步**，基线保持 v1.8.1
