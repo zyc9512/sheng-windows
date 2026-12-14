@@ -5,12 +5,12 @@
 
 ---
 
-## 0. 一键包（v1.8.0，已拆分为两个）
+## 0. 一键包（v1.8.1，已拆分为两个）
 
 | 包 | 用途 | 大小 | sha256 |
 |---|---|---|---|
-| [sheng-boot-flasher-v1.8.0-zh.zip](https://github.com/zyc9521/sheng-windows/releases/tag/v1.8.0-zh-split/download/v1.8.0-zh-split/sheng-boot-flasher-v1.8.0-zh.zip) | **只换开机菜单**：官方 Sharky / kShimC，8/12/16 GB | 131.0 MB | `96de71d94eb0096fbd6893683cf1c1f2798ef73a2cf3b684dffcc9eb4c39f0ba` |
-| [sheng-windows-installer-v1.8.0-zh.zip](https://github.com/zyc9521/sheng-windows/releases/tag/v1.8.0-zh-split/download/v1.8.0-zh-split/sheng-windows-installer-v1.8.0-zh.zip) | **只装/更新 Windows**：汉化安装器 + 内置 Python/fastboot | 183.9 MB | `0a4889f5c2a376620ed1b74e2ec059f9ff475afd2fc341220af4a447caaec0e8` |
+| [sheng-boot-flasher-v1.8.1-zh.zip](https://github.com/zyc9521/sheng-windows/releases/tag/v1.8.1-zh-split/download/v1.8.1-zh-split/sheng-boot-flasher-v1.8.1-zh.zip) | **只换开机菜单**：官方 Sharky / kShimC，8/12/16 GB | 131.0 MB | `519db1d2f3239978451c41b8fce000358b1b849dd2efe62b1c463bdb8c8bd8ee` |
+| [sheng-windows-installer-v1.8.1-zh.zip](https://github.com/zyc9521/sheng-windows/releases/tag/v1.8.1-zh-split/download/v1.8.1-zh-split/sheng-windows-installer-v1.8.1-zh.zip) | **只装/更新 Windows**：汉化安装器 + 内置 Python/fastboot | 184.6 MB | `535ee2d74fdb3c941f4023493d3fb9774ae7da9d5576bd4340f6b8a89686a6b5` |
 
 安装器流程（引导方案在单双系统之后，内存只问一次）：
 
@@ -22,10 +22,11 @@
 5) 按提示选择 ISO
 ```
 
-- 选 kShimC：启动器先刷 `payloads/<ram>/boot_kshimc_v1.7.4_<ram>.img`（Windows-only UEFI，内容与 v1.7.4 相同），再以 `--flash-uefi no` 运行安装器
+- 选 kShimC：启动器先刷 `payloads/<ram>/boot_kshimc_v1.7.4_<ram>.img`（Windows-only UEFI），再以 `--flash-uefi no` 运行安装器
 - 选官方：安装器以 `--flash-uefi dualboot` 原地写入官方菜单
 - **A/B 切槽已放弃**，仅保留上述两种
-- v1.8.0 的 UEFI 与 v1.7.4 **字节一致**（`1c8afc2e…` / `66404f54…` / `8e894b2a…`），因此 Windows-only FD 与 kShimC 镜像沿用
+- v1.8.1 的 UEFI 与 v1.8.0 / v1.7.4 **字节一致**（`1c8afc2e…` / `66404f54…` / `8e894b2a…`），Windows-only FD 与 kShimC 镜像沿用
+- v1.8.1 `install.bat` 新增 `call :check_is_admin`（fltmc + PowerShell 双检），已并入汉化版
 
 ---
 

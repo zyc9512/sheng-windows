@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-12 · 同步上游 v1.8.1
+
+- 发布 [`v1.8.1-zh-split`](https://github.com/zyc9521/sheng-windows/releases/tag/v1.8.1-zh-split)：
+  - `sheng-windows-installer-v1.8.1-zh.zip`（184.6 MB，`535ee2d74fdb3c941f4023493d3fb9774ae7da9d5576bd4340f6b8a89686a6b5`）
+  - `sheng-boot-flasher-v1.8.1-zh.zip`（131.0 MB，`519db1d2f3239978451c41b8fce000358b1b849dd2efe62b1c463bdb8c8bd8ee`）
+- 上游 v1.8.1：`install.bat` 增加 `:check_is_admin`（fltmc + PowerShell 双重检测）；`generate_payload.py` 更新
+- **UEFI 未变**（与 v1.8.0/v1.7.4 字节一致）→ Windows-only FD 与 3 套 kShimC 镜像沿用
+- 汉化移植：install.bat 并入新增管理员检测；generate_payload.py 重新移植 32 条 WinPE 阶段双语提示（GBK + `chcp 936`）
+- 仓库排版刷新：README 双包入口、docs/00 基线、docs/16 §0、docs/08 版本行、本 CHANGELOG
+
 ## 2026-12-12 · 同步上游 v1.8.0
 
 - 发布 [`v1.8.0-zh-split`](https://github.com/zyc9521/sheng-windows/releases/tag/v1.8.0-zh-split)：

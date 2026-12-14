@@ -86,6 +86,7 @@ dism /English /Image:W:\ /ScratchDir:W:\WinSheng\PeScratch ^
 | v1.7.2 | `05d30365…` | **Adreno740 v2.18.1.0** 修外接 DP 随机闪屏/拉伸（`a740_disp_present_matches_target()` 双 Target 守卫）；**NovatekTouch v2.4.7.0** 原生 HID 橡皮擦（`Invert 0x3C`/`Eraser 0x45`）+ 悬浮防抖 + 侧键防连发；**NanosicKeyboard** 修平板模式 2 秒回弹 |
 | v1.7.4 | `66404f54…` | **官方 16 GB 内存 UEFI**（`SILICIUM_UEFI_16GB.fd` / `UEFI-sheng-16gb.img`，含 8/12/16 GB 自动识别）；`ShengSurfaceMode.exe` 修托盘切换分辨率后缩小；15 个签名驱动 `pnputil` 全量更新；单槽双系统 `--flash-uefi dualboot` 原地升级 |
 | v1.8.0 | `66404f54…` | **DXVA AV1 硬解**（Iris v3 VPU，D3D11 DXVA AV1 Profile0 8/10-bit + OBU 合成器，B 站多层 GOP 花屏修复，Edge AV1 CPU 72-99% → 13-18%）；**Vulkan 零拷贝 Present-Only WSI**（无 VSync 帧节奏修正）；`Adreno740` 2.18.5.0；推荐平板内 `Update-OnTablet.bat` |
+| v1.8.1 | `66404f54…` | `install.bat` 管理员检测修复（`call :check_is_admin`）；`generate_payload.py` 更新并重新汉化；UEFI 与 v1.8.0 字节一致；推荐平板内 `Update-OnTablet.bat` 升级 |
 
 本仓库的 16GB 合并镜像：
 v1.1.0 / v1.1.2 → `4918fd74…`，v1.1.10 → `6d647f9e…`。
