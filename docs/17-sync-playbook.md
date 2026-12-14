@@ -59,6 +59,15 @@
 
 **引导方案只剩两种**：官方 Sharky 原生菜单、kShimC；A/B 切槽已放弃，不再打包。
 
+
+### 5.1 指纹驱动守门（v1.9.0 教训）
+
+同步前检查 `dist/drivers/FpcFingerprint/WinShengFpcEngine.dll`：
+
+- 正常 ≈ 191 KB（v1.0.46.0），前两字节 `MZ`
+- 若 <100 KB（如 1.0.49 的 8,664 B）→ **本次跳过该驱动目录**，保留上一版可用文件
+- 校验脚本：`scripts/verify-fpc-driver.ps1`
+
 ## 6. 发布与归档
 
 1. 新 Release：两个 zip 作为资产，notes 写明大小/sha256/流程变化

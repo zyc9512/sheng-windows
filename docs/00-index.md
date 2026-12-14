@@ -60,6 +60,8 @@ C. 引导方案
 | 14 | [video-stack](14-video-stack.md) | Android/Windows 解码栈差异 | ✅ |
 | 15 | [fingerprint](15-fingerprint.md) | FPC1553 指纹驱动 v1.0.46.0（已合并 + 固件内置 + 独立包） | ✅ 实机验证 |
 | 16 | [boot-options](16-boot-options.md) | **三种开机方案对比、选择、切换** | ✅ |
+| 17 | [sync-playbook](17-sync-playbook.md) | 上游同步标准流程（含仓库排版刷新） | ✅ |
+| 18 | [known-issues](18-known-issues.md) | 已知问题（v1.9.0 暂缓：指纹 DLL 损坏 / Settings 配图缺失） | 📝 |
 
 ---
 

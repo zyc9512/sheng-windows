@@ -1,0 +1,58 @@
+# 18 · 已知问题（v1.9.0 暂不同步）
+
+> 状态：**v1.9.0 暂缓同步**，等待上游修复下列问题。当前仓库基线仍为 **v1.8.1**。
+
+## 1. 指纹驱动 1.0.49：`WinShengFpcEngine.dll` 损坏
+
+| 项 | 内容 |
+|---|---|
+| 现象 | 生物识别服务事件 `1100` 持续失败；Windows Hello 不可用 |
+| 直接原因 | 1.0.49 驱动包内 `WinShengFpcEngine.dll` 仅 **8,664 字节**（正常约 191 KB） |
+| 加载错误 | `0x800700C1` = `ERROR_BAD_EXE_FORMAT`（不是合法 PE/ARM64） |
+| 性质 | 打包/构建错误，非硬件故障 |
+| 影响 | v1.9.0 安装包的指纹驱动不可用 |
+
+### 规避（本仓库做法）
+
+- **不随 v1.9.0 升级 `dist/drivers/FpcFingerprint/`**；保留 v1.0.46.0（`WinShengFpcEngine.dll` = 191,392 B，sha256 `01addc6c…`）
+- 如果已装 1.0.49：把 1.0.46.0 的 `WinShengFpcEngine.dll` 复制回
+  `C:\Windows\System32\WinBioPlugins\`，再 `net stop WbioSrvc && net start WbioSrvc`
+- 校验脚本：`scripts/verify-fpc-driver.ps1`（检查文件大小与 PE 头）
+
+### 判断标准
+
+```
+WinShengFpcEngine.dll ≥ 100 KB 且 前两字节为 'MZ'  → 正常
+否则 → 视为损坏，跳过或替换
+```
+
+## 2. 通用 PC 镜像缺少 Settings 主页设备图片
+
+| 项 | 内容 |
+|---|---|
+| 现象 | 设置 → 系统 → 关于，设备图片为空/黑色位图 |
+| 原因 | 镜像是**通用 PC 镜像**，未带本机型 OEM 资源：无 `OEMInformation\Logo`，也无设备 DMR 包 |
+| 性质 | **镜像层资源缺失**，与硬件/驱动无关，不影响功能 |
+
+### 可选修复
+
+1. 注册表方式（最简单）：把一张 BMP 放到 `C:\Windows\System32\oem\sheng.bmp`，再写：
+
+   ```powershell
+   $k = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\OEMInformation'
+   New-Item $k -Force | Out-Null
+   Set-ItemProperty $k Manufacturer 'Xiaomi'
+   Set-ItemProperty $k Model 'Xiaomi Pad 6S Pro 12.4'
+   Set-ItemProperty $k Logo 'C:\Windows\System32\oem\sheng.bmp'
+   ```
+
+2. DMR 包方式（正规但复杂）：需要制作 `DeviceMetadata` 包并放入
+   `C:\ProgramData\Microsoft\Windows\DeviceMetadataStore`，本仓库暂不提供。
+
+> 该问题只影响「关于」页的配图，不列入同步阻塞项。
+
+## 3. 同步策略（写入 playbook）
+
+- 上游发布后先看指纹驱动：`FpcFingerprint/WinShengFpcEngine.dll` 大小是否正常
+- 若异常：本次同步 **跳过该驱动目录**（保留上一版可用驱动），其余正常同步
+- 若镜像仍为通用 PC 镜像：Settings 配图缺失按 §2 处理，不作为阻塞

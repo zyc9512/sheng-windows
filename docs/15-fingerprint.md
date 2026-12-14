@@ -4,6 +4,12 @@
 > `dist/drivers/FpcFingerprint/`，并接入 `WinShengInit.ps1` 首次开机自动安装。
 > 上游 `SharkyWoA-sheng` 的 v1.7.4 安装包本身仍**不含**该驱动（只有子模块声明）。
 
+
+> **版本提示（1.0.49 已知问题）**：上游 1.0.49 驱动包内的 `WinShengFpcEngine.dll`
+> 仅 8,664 字节，加载报 `0x800700C1`（BAD_EXE_FORMAT），生物识别服务事件 1100 持续失败。
+> 本仓库**继续使用 v1.0.46.0**（`WinShengFpcEngine.dll` = 191,392 B）。
+> 校验与替换方法见 [18 · 已知问题](18-known-issues.md)。
+
 ## 1. 合并来源
 
 | 项 | 内容 |

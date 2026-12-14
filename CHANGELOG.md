@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-14 · v1.9.0 暂缓同步（记录已知问题）
+
+- 上游 v1.9.0 **暂不同步**，基线保持 v1.8.1
+- 问题 1：1.0.49 驱动包 `WinShengFpcEngine.dll` 仅 8,664 B，加载报 `0x800700C1`，生物识别事件 1100 失败
+  - 处理：继续使用 v1.0.46.0（191,392 B）；新增 `scripts/verify-fpc-driver.ps1` 校验
+  - playbook 新增「指纹驱动守门」：DLL <100 KB 则本次跳过该驱动
+- 问题 2：镜像为通用 PC 镜像，Settings 主页缺 OEM 设备图（无 `OEMInformation\Logo` / DMR 包）
+  - 性质：镜像层资源缺失，不影响功能；提供注册表 + BMP 的临时修复方法
+- 新增 `docs/18-known-issues.md`；`docs/15`、`docs/17`、`docs/00` 同步
+
 ## 2026-12-12 · 同步上游 v1.8.1
 
 - 发布 [`v1.8.1-zh-split`](https://github.com/zyc9521/sheng-windows/releases/tag/v1.8.1-zh-split)：
