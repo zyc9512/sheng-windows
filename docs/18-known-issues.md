@@ -87,3 +87,17 @@ winstage 10 GiB，userdata 起点 0x2F3900）会被拒绝。已在安装包内�
 > 仅影响 update-drivers 时的布局校验（不重新分区）；官方标准机型不受影响。
 > 安装包已重传：sha256 `d99839cacbb07d584334665b267cc0c1e56e08fa5547381d94bb33a3f892f38d`。
 
+
+## 5. 引导刷入包脚本修复（2026-12-16，v1.9.2-hotfix2 重传）
+
+| 问题 | 根因 | 修复 |
+|---|---|---|
+| `Test-Path : 路径中具有非法字符` | `INSTALL.bat` 的 `-Root "%~dp0"` 尾部 `\"` 转义引号，PowerShell 收到带 `"` 的根目录 | `INSTALL.bat` 不再传 `-Root`（脚本用 `$PSScriptRoot`）；`install-boot.ps1` 增加 `$Root.Trim().Trim('"').TrimEnd('\')` |
+| 备份步骤直接崩 | 设备不支持 `fastboot fetch`（`Unable to get max-fetch-size`），stderr 在 `ErrorActionPreference=Stop` 下变成终止异常 | `Backup()` 改为尽力而为（失败只警告，继续刷写） |
+| `fastboot getvar` / `reboot` 抛红字 | fastboot 把 `Finished. Total time` 写到 stderr | 新增 `Invoke-Fb` 包装，统一不抛异常、按退出码判断 |
+| 重定向输入时菜单死循环 | `Read-Host` 在 EOF 返回空 | 菜单循环加 `IsInputRedirected` EOF 保护 |
+
+- `README.txt` payload 名更正：`boot_kshimc_v1.7.4_<ram>.img`（原文误写 v1.9.2-hotfix2）
+- 新 `sheng-boot-flasher-v1.9.2-hotfix2-zh.zip` sha256：
+  `21f08bfbf20a136149ceb6fb2984b065101010164c3254302908e2eaae25e91c`（137,377,493 B）
+- 实机验证：16GB → kShimC 镜像刷入 `boot_a` 成功（sha256 `2afb5c86…` 校验通过）
