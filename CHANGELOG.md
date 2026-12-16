@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-16 · 实机执行 v1.9.2 驱动更新（自定义 GPT 兼容补丁）
+
+- 实机在 fastboot 下用 v1.9.2 安装器执行 `--action update-drivers --flash-uefi no`（保留 boot_a 的 kShimC）
+- 安装器因自定义分区布局被拒 → 打补丁后通过：
+  - `restore_android.py`：允许 `windata` / `xbl_sc_logs`
+  - `gen_dual_gpt.py`：winstage 允许 10 GiB；放开 userdata 对齐检查（0x2F3900 起点）
+- WinPE 驱动更新已执行（驱动/UMD/固件），未覆盖引导；安装包重传 sha256 `d99839cacbb07d584334665b267cc0c1e56e08fa5547381d94bb33a3f892f38d`
+- `docs/18` 增加第 4 节兼容补丁说明；`docs/16` 哈希同步
+
 ## 2026-12-15 · 同步上游 v1.9.2（指纹守门触发）
 
 - 发布 [`v1.9.2-zh-split`](https://github.com/zyc9521/sheng-windows/releases/tag/v1.9.2-zh-split)：

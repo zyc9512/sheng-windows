@@ -73,3 +73,17 @@ WinShengFpcEngine.dll ≥ 100 KB 且 前两字节为 'MZ'  → 正常
 - 上游发布后先看指纹驱动：`FpcFingerprint/WinShengFpcEngine.dll` 大小是否正常
 - 若异常：本次同步 **跳过该驱动目录**（保留上一版可用驱动），其余正常同步
 - 若镜像仍为通用 PC 镜像：Settings 配图缺失按 §2 处理，不作为阻塞
+
+## 4. 自定义 GPT（windata 扩容机型）兼容补丁（2026-12-16）
+
+v1.9.2 起安装器的 geometry 校验假设官方分区布局，本机（userdata 583 GiB + windata 250 GiB，
+winstage 10 GiB，userdata 起点 0x2F3900）会被拒绝。已在安装包内做最小放宽：
+
+| 文件 | 修改 |
+|---|---|
+| `installer/restore_android.py` | 允许大分区名 `windata` / `xbl_sc_logs` |
+| `installer/gen_dual_gpt.py` | winstage 允许 9 GiB **或 10 GiB**；放开 userdata 结束 LBA 256 扇区对齐检查（量产机起点 0x2F3900） |
+
+> 仅影响 update-drivers 时的布局校验（不重新分区）；官方标准机型不受影响。
+> 安装包已重传：sha256 `d99839cacbb07d584334665b267cc0c1e56e08fa5547381d94bb33a3f892f38d`。
+
