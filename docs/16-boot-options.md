@@ -5,12 +5,12 @@
 
 ---
 
-## 0. 一键包（v1.9.2，已拆分为两个）
+## 0. 一键包（v1.9.2-hotfix2，已拆分为两个）
 
 | 包 | 用途 | 大小 | sha256 |
 |---|---|---|---|
-| [sheng-boot-flasher-v1.9.2-zh.zip](https://github.com/zyc9521/sheng-windows/releases/tag/v1.9.2-zh-split/download/v1.9.2-zh-split/sheng-boot-flasher-v1.9.2-zh.zip) | **只换开机菜单**：官方 Sharky / kShimC，8/12/16 GB | 131.0 MB | `c31a33157eb825513d21b54d757659150aa1aeb575c776ae3c42f50cbba154fc` |
-| [sheng-windows-installer-v1.9.2-zh.zip](https://github.com/zyc9521/sheng-windows/releases/tag/v1.9.2-zh-split/download/v1.9.2-zh-split/sheng-windows-installer-v1.9.2-zh.zip) | **只装/更新 Windows**：汉化安装器 + 内置 Python/fastboot + OEM 设备图 | 281.7 MB | `d99839cacbb07d584334665b267cc0c1e56e08fa5547381d94bb33a3f892f38d` |
+| [sheng-boot-flasher-v1.9.2-hotfix2-zh.zip](https://github.com/zyc9521/sheng-windows/releases/tag/v1.9.2-hotfix2-zh-split/download/v1.9.2-hotfix2-zh-split/sheng-boot-flasher-v1.9.2-hotfix2-zh.zip) | **只换开机菜单**：官方 Sharky / kShimC，8/12/16 GB | 131.0 MB | `ed5ba684718fe8f9ee5b0a87548e6aaf513870bf77698548def0b84b241bf262` |
+| [sheng-windows-installer-v1.9.2-hotfix2-zh.zip](https://github.com/zyc9521/sheng-windows/releases/tag/v1.9.2-hotfix2-zh-split/download/v1.9.2-hotfix2-zh-split/sheng-windows-installer-v1.9.2-hotfix2-zh.zip) | **只装/更新 Windows**：汉化安装器 + 内置 Python/fastboot + OEM 设备图 | 281.8 MB | `c170e0ef97d9fc4221996fad2ef8c288ca6b78651ea9244069156ec3da8e7ce9` |
 
 安装器流程（引导方案在单双系统之后，内存只问一次）：
 
@@ -25,9 +25,10 @@
 - 选 kShimC：启动器先刷 `payloads/<ram>/boot_kshimc_v1.7.4_<ram>.img`（Windows-only UEFI），再以 `--flash-uefi no` 运行安装器
 - 选官方：安装器以 `--flash-uefi dualboot` 原地写入官方菜单
 - **A/B 切槽已放弃**，仅保留上述两种
-- v1.9.2 的 UEFI 与 v1.8.x **字节一致** → Windows-only FD 与 kShimC 镜像沿用
-- **指纹守门生效**：v1.9.2 的 1.0.49 `WinShengFpcEngine.dll` 仍为 8,664 B（坏）→ 跳过，保留 v1.0.46.0（191,392 B）
-- v1.9.2 新增 `--action restore-android`（恢复原厂安卓），已并入汉化菜单
+- v1.9.2-hotfix2：`restore_android.py` 补全 `xbl_sc_logs` 等名、每个 LUN 各自 `last_parti` 校验；`gen_dual_gpt.py` 支持多套 stock Disk GUID；`install.bat`/`generate_payload.py` 与 v1.9.2 字节一致
+- **UEFI 未变** → Windows-only FD 与 kShimC 镜像沿用
+- **指纹守门**：1.0.49 `WinShengFpcEngine.dll` 仍坏（8,648 B）→ 保留 v1.0.46.0（191,448 B）
+- 自定义 GPT 兼容补丁保留（`windata`、winstage 10 GiB、userdata 对齐放宽）
 
 ---
 

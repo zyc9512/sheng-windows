@@ -2,7 +2,7 @@
 
 > 状态：v1.9.2 已同步，但 **1.0.49 指纹引擎仍损坏**（8,664 B）→ 本仓库跳过该驱动，保留 **v1.0.46.0**；Settings 设备图已通过 STEP5H_OEMINFO 自动修复。
 >
-> v1.9.2 仍未修复：`FpcFingerprint/WinShengFpcEngine.dll` = 8,664 B（应为 ≈191 KB）。
+> v1.9.2-hotfix2 仍未修复：`FpcFingerprint/WinShengFpcEngine.dll` = **8,648 B**（应为 ≈191 KB）。
 
 ## 1. 指纹驱动 1.0.49：`WinShengFpcEngine.dll` 损坏
 

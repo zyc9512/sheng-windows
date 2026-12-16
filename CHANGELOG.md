@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-16 · 同步上游 v1.9.2-hotfix2
+
+- 发布 [`v1.9.2-hotfix2-zh-split`](https://github.com/zyc9521/sheng-windows/releases/tag/v1.9.2-hotfix2-zh-split)：
+  - `sheng-windows-installer-v1.9.2-hotfix2-zh.zip`（281.8 MB，`c170e0ef97d9fc4221996fad2ef8c288ca6b78651ea9244069156ec3da8e7ce9`）
+  - `sheng-boot-flasher-v1.9.2-hotfix2-zh.zip`（131.0 MB，`ed5ba684718fe8f9ee5b0a87548e6aaf513870bf77698548def0b84b241bf262`）
+- 上游 hotfix2：`restore_android.py` 补全 `xbl_sc_logs` 等非 LUN0 名、逐 LUN `last_parti`；`gen_dual_gpt.py` 支持多套 stock Disk GUID
+- `install.bat` / `generate_payload.py` 与 v1.9.2 字节一致 → 沿用汉化版本
+- **UEFI 未变** → payload 镜像沿用；**指纹守门**：1.0.49 Engine 仍坏（8,648 B）→ 保持 1.0.46.0
+- 自定义 GPT 兼容补丁重新应用到 hotfix2 版 `restore_android.py` / `gen_dual_gpt.py`；OEM 设备图注入保留
+- 仓库排版刷新：README、docs/00、docs/16 §0、docs/08、docs/18、本 CHANGELOG
+
 ## 2026-12-16 · 实机执行 v1.9.2 驱动更新（自定义 GPT 兼容补丁）
 
 - 实机在 fastboot 下用 v1.9.2 安装器执行 `--action update-drivers --flash-uefi no`（保留 boot_a 的 kShimC）
