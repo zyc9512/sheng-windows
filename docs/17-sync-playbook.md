@@ -119,3 +119,12 @@
 - 表格列对齐、标题层级不乱跳；每节末尾尽量给「实测 / 状态 / 注意」一句结论
 - 相对链接一律指向仓库内路径；Release 链接用完整 URL
 - 删除过期内容（旧包名、旧哈希、"待验证"结论），避免与当前版本冲突
+
+## 9. 仓库自维护脚本（2026-12-16 起）
+
+为避免每轮重新打补丁，以下脚本以仓库为准，每次同步后从仓库取出覆盖/对比：
+
+- `installer/`：汉化版 `install.bat`、`generate_payload.py`（含 **no-findstr** 修复）、`restore_android.py`（允许 `windata`）、`gen_dual_gpt.py`（winstage 10 GiB + userdata 对齐放宽）
+- `flasher/`：修复后的 `INSTALL.bat`、`install-boot.ps1`（路径引号、`fastboot fetch` 容错、EOF 菜单保护）
+
+同步步骤：拉取新上游 → 对比 `installer/` 四个文件 → 按「汉化 + no-findstr + 自定义 GPT」重放 → 打包上传 → 更新 `docs/16` sha / `CHANGELOG` / `docs/18`。

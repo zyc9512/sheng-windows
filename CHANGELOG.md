@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-16 · 仓库纳入 installer/ 与 flasher/ 脚本；安装器 no-findstr 修复重传
+
+- 新增仓库目录 `installer/`（`install.bat`、`generate_payload.py`、`restore_android.py`、`gen_dual_gpt.py`）与 `flasher/`（`INSTALL.bat`、`install-boot.ps1`）
+  - 记录并长期维护：汉化、2 项引导菜单、自定义 GPT 兼容（`windata` / winstage 10 GiB / userdata `0x2F3900`）
+  - `generate_payload.py`：移除全部 `findstr`（WinPE 无此命令，曾导致预检失败无限重启）
+- `sheng-windows-installer-v1.9.2-hotfix2-zh.zip` 重传：sha256 `55d58943b7b163efc59fd4c723ea3e8d34fa22d16ce511eadd1ec8cb5aae6d39`（295,529,543 B）
+- `sheng-boot-flasher-v1.9.2-hotfix2-zh.zip`：sha256 `21f08bfbf20a136149ceb6fb2984b065101010164c3254302908e2eaae25e91c`（路径引号 / `fastboot fetch` / EOF 菜单修复）
+- 文档：`docs/17` §9、`docs/18` §6、`docs/16` 哈希与说明同步
+
 ## 2026-12-16 · 引导刷入包脚本修复（v1.9.2-hotfix2 重传）
 
 - `sheng-boot-flasher-v1.9.2-hotfix2-zh.zip` 重新上传：

@@ -10,7 +10,7 @@
 | 包 | 用途 | 大小 | sha256 |
 |---|---|---|---|
 | [sheng-boot-flasher-v1.9.2-hotfix2-zh.zip](https://github.com/zyc9521/sheng-windows/releases/tag/v1.9.2-hotfix2-zh-split/download/v1.9.2-hotfix2-zh-split/sheng-boot-flasher-v1.9.2-hotfix2-zh.zip) | **只换开机菜单**：官方 Sharky / kShimC，8/12/16 GB | 131.0 MB | `21f08bfbf20a136149ceb6fb2984b065101010164c3254302908e2eaae25e91c` |
-| [sheng-windows-installer-v1.9.2-hotfix2-zh.zip](https://github.com/zyc9521/sheng-windows/releases/tag/v1.9.2-hotfix2-zh-split/download/v1.9.2-hotfix2-zh-split/sheng-windows-installer-v1.9.2-hotfix2-zh.zip) | **只装/更新 Windows**：汉化安装器 + 内置 Python/fastboot + OEM 设备图 | 281.8 MB | `c170e0ef97d9fc4221996fad2ef8c288ca6b78651ea9244069156ec3da8e7ce9` |
+| [sheng-windows-installer-v1.9.2-hotfix2-zh.zip](https://github.com/zyc9521/sheng-windows/releases/tag/v1.9.2-hotfix2-zh-split/download/v1.9.2-hotfix2-zh-split/sheng-windows-installer-v1.9.2-hotfix2-zh.zip) | **只装/更新 Windows**：汉化安装器 + 内置 Python/fastboot + OEM 设备图 | 281.8 MB | `55d58943b7b163efc59fd4c723ea3e8d34fa22d16ce511eadd1ec8cb5aae6d39` |
 
 安装器流程（引导方案在单双系统之后，内存只问一次）：
 
@@ -233,3 +233,5 @@ fastboot --set-active=b
 | 选 Windows 又回菜单 | UEFI 载荷与 FD 不匹配（12 GB FD 配 16 GB 表）；重刷对应版本 |
 | 升级后菜单消失 | `--flash-uefi no` 只更新驱动；引导需要 `dualboot` 或重新刷 kShimC |
 | `Device Error` 全部 boot 失败 | LUN4 GPT 损坏，`fastboot flash partition:4 gpt_restore4_lun4.bin`（07） |
+
+> **2026-12-16 重传**：安装器已修复「WinPE 无 `findstr.exe` 导致预检失败循环」并合并自定义 GPT 补丁（sha `55d58943b7b163efc59fd4c723ea3e8d34fa22d16ce511eadd1ec8cb5aae6d39`）；flasher 已修复 `Test-Path` / `fastboot fetch` 崩溃（sha `21f08bfbf20a136149ceb6fb2984b065101010164c3254302908e2eaae25e91c`）。

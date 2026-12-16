@@ -101,3 +101,18 @@ winstage 10 GiB，userdata 起点 0x2F3900）会被拒绝。已在安装包内�
 - 新 `sheng-boot-flasher-v1.9.2-hotfix2-zh.zip` sha256：
   `21f08bfbf20a136149ceb6fb2984b065101010164c3254302908e2eaae25e91c`（137,377,493 B）
 - 实机验证：16GB → kShimC 镜像刷入 `boot_a` 成功（sha256 `2afb5c86…` 校验通过）
+
+## 6. WinPE 预检失败循环（2026-12-16 定位并修复）
+
+| 项 | 内容 |
+|---|---|
+| 现象 | 进 WinPE 后 3–11 秒报 `Partition layout / identity preflight FAILED on Disk 0` 并重启；因 `WinShengPeDrivers.id` 仍在 winstage，UEFI 又进 WinPE → **无限循环** |
+| 根因 | **WinPE 镜像里没有 `findstr.exe`**。`generate_payload.py` 生成的预检脚本用 `findstr /r /x "[A-WY-Z]:"` 校验盘符 → `ERRORLEVEL=9009` → `goto :preflight_abort` |
+| 修复 | 移除 `generate_payload.py` 中全部 `findstr`：`_pe_find_volume` 改 cmd 内建检查（冒号位置/长度/非 `X:`）；单系统 helper 去掉 `findstr /n` |
+| 验证 | `verify-part` 三条实际均 rc=0（分区大小在允许范围内），真正卡住的是 `findstr` 那一步 |
+| 影响包 | `sheng-windows-installer-v1.9.2-hotfix2-zh.zip` 已重传，sha256 `55d58943b7b163efc59fd4c723ea3e8d34fa22d16ce511eadd1ec8cb5aae6d39` |
+
+### 自定义 GPT 兼容（本机，详见 `docs/02`）
+- `restore_android.py`：允许 `windata`
+- `gen_dual_gpt.py`：winstage 允许 10 GiB；userdata 对齐放宽（`0x2F3900`）
+- 源码已纳入仓库 `installer/` 与 `flasher/` 目录（每次同步沿用）
