@@ -9,7 +9,7 @@
 
 | 包 | 用途 | 大小 | sha256 |
 |---|---|---|---|
-| [sheng-boot-flasher-v1.9.2-hotfix2-zh.zip](https://github.com/zyc9521/sheng-windows/releases/tag/v1.9.2-hotfix2-zh-split/download/v1.9.2-hotfix2-zh-split/sheng-boot-flasher-v1.9.2-hotfix2-zh.zip) | **只换开机菜单**：官方 Sharky / kShimC，8/12/16 GB | 131.0 MB | `ed5ba684718fe8f9ee5b0a87548e6aaf513870bf77698548def0b84b241bf262` |
+| [sheng-boot-flasher-v1.9.2-hotfix2-zh.zip](https://github.com/zyc9521/sheng-windows/releases/tag/v1.9.2-hotfix2-zh-split/download/v1.9.2-hotfix2-zh-split/sheng-boot-flasher-v1.9.2-hotfix2-zh.zip) | **只换开机菜单**：官方 Sharky / kShimC，8/12/16 GB | 131.0 MB | `21f08bfbf20a136149ceb6fb2984b065101010164c3254302908e2eaae25e91c` |
 | [sheng-windows-installer-v1.9.2-hotfix2-zh.zip](https://github.com/zyc9521/sheng-windows/releases/tag/v1.9.2-hotfix2-zh-split/download/v1.9.2-hotfix2-zh-split/sheng-windows-installer-v1.9.2-hotfix2-zh.zip) | **只装/更新 Windows**：汉化安装器 + 内置 Python/fastboot + OEM 设备图 | 281.8 MB | `c170e0ef97d9fc4221996fad2ef8c288ca6b78651ea9244069156ec3da8e7ce9` |
 
 安装器流程（引导方案在单双系统之后，内存只问一次）：
