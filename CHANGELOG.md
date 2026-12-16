@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-15 · 同步上游 v1.9.2（指纹守门触发）
+
+- 发布 [`v1.9.2-zh-split`](https://github.com/zyc9521/sheng-windows/releases/tag/v1.9.2-zh-split)：
+  - `sheng-windows-installer-v1.9.2-zh.zip`（281.7 MB，`95c7692069d7d996d39b826bc53b5e3febd021528b652ab1bc20eeda5880e6ad`）
+  - `sheng-boot-flasher-v1.9.2-zh.zip`（131.0 MB，`c31a33157eb825513d21b54d757659150aa1aeb575c776ae3c42f50cbba154fc`）
+- 上游 v1.9.2：内置 platform-tools r37.0.4；`M80pKeys.sys`（笔侧键 WDM 下滤）；新增 `--action restore-android`
+- **UEFI 未变** → Windows-only FD 与 kShimC 镜像沿用
+- **指纹守门触发**：1.0.49 `WinShengFpcEngine.dll` 仍为 8,664 B → 跳过该驱动目录，保留 v1.0.46.0（191,392 B）
+- `generate_payload.py` 重写较多（ESP 身份校验、GptFix 强制校验）→ 移植 20 条阶段双语提示，其余 FATAL/WARN 保持英文
+- 汉化 install.bat（含 restore-android 菜单项、2 项引导方案）；OEM 设备图注入保留
+- 仓库排版：README 双包入口、docs/00 基线、docs/16 §0、docs/08 版本行、docs/18、本 CHANGELOG
+
 ## 2026-12-14 · 安装包加入 OEM 设备图自动注入（可选）
 
 - `WinShengInit.ps1` 新增 **STEP5H_OEMINFO**：生成 `C:\Windows\System32\oem\sheng.bmp`

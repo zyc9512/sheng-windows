@@ -5,17 +5,17 @@
 
 ---
 
-## 0. 一键包（v1.8.1，已拆分为两个）
+## 0. 一键包（v1.9.2，已拆分为两个）
 
 | 包 | 用途 | 大小 | sha256 |
 |---|---|---|---|
-| [sheng-boot-flasher-v1.8.1-zh.zip](https://github.com/zyc9521/sheng-windows/releases/tag/v1.8.1-zh-split/download/v1.8.1-zh-split/sheng-boot-flasher-v1.8.1-zh.zip) | **只换开机菜单**：官方 Sharky / kShimC，8/12/16 GB | 131.0 MB | `519db1d2f3239978451c41b8fce000358b1b849dd2efe62b1c463bdb8c8bd8ee` |
-| [sheng-windows-installer-v1.8.1-zh.zip](https://github.com/zyc9521/sheng-windows/releases/tag/v1.8.1-zh-split/download/v1.8.1-zh-split/sheng-windows-installer-v1.8.1-zh.zip) | **只装/更新 Windows**：汉化安装器 + 内置 Python/fastboot | 184.6 MB（含 OEM 设备图自动注入） | `433ee05397ea48638ad80ef85ce70b06c4fbc0c07b823bbfe587ac9929d849c7` |
+| [sheng-boot-flasher-v1.9.2-zh.zip](https://github.com/zyc9521/sheng-windows/releases/tag/v1.9.2-zh-split/download/v1.9.2-zh-split/sheng-boot-flasher-v1.9.2-zh.zip) | **只换开机菜单**：官方 Sharky / kShimC，8/12/16 GB | 131.0 MB | `c31a33157eb825513d21b54d757659150aa1aeb575c776ae3c42f50cbba154fc` |
+| [sheng-windows-installer-v1.9.2-zh.zip](https://github.com/zyc9521/sheng-windows/releases/tag/v1.9.2-zh-split/download/v1.9.2-zh-split/sheng-windows-installer-v1.9.2-zh.zip) | **只装/更新 Windows**：汉化安装器 + 内置 Python/fastboot + OEM 设备图 | 281.7 MB | `95c7692069d7d996d39b826bc53b5e3febd021528b652ab1bc20eeda5880e6ad` |
 
 安装器流程（引导方案在单双系统之后，内存只问一次）：
 
 ```text
-1) 操作：全新安装 / 更新驱动+UEFI
+1) 操作：全新安装 / 更新驱动+UEFI / 恢复原厂安卓
 2) 单双系统：双系统 / 单系统
 3) 内存版本：8 / 12 / 16 GB
 4) 引导方案：官方 Sharky 原生菜单 / 多系统 kShimC 菜单
@@ -25,8 +25,9 @@
 - 选 kShimC：启动器先刷 `payloads/<ram>/boot_kshimc_v1.7.4_<ram>.img`（Windows-only UEFI），再以 `--flash-uefi no` 运行安装器
 - 选官方：安装器以 `--flash-uefi dualboot` 原地写入官方菜单
 - **A/B 切槽已放弃**，仅保留上述两种
-- v1.8.1 的 UEFI 与 v1.8.0 / v1.7.4 **字节一致**（`1c8afc2e…` / `66404f54…` / `8e894b2a…`），Windows-only FD 与 kShimC 镜像沿用
-- v1.8.1 `install.bat` 新增 `call :check_is_admin`（fltmc + PowerShell 双检），已并入汉化版
+- v1.9.2 的 UEFI 与 v1.8.x **字节一致** → Windows-only FD 与 kShimC 镜像沿用
+- **指纹守门生效**：v1.9.2 的 1.0.49 `WinShengFpcEngine.dll` 仍为 8,664 B（坏）→ 跳过，保留 v1.0.46.0（191,392 B）
+- v1.9.2 新增 `--action restore-android`（恢复原厂安卓），已并入汉化菜单
 
 ---
 

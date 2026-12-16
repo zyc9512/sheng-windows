@@ -87,6 +87,7 @@ dism /English /Image:W:\ /ScratchDir:W:\WinSheng\PeScratch ^
 | v1.7.4 | `66404f54…` | **官方 16 GB 内存 UEFI**（`SILICIUM_UEFI_16GB.fd` / `UEFI-sheng-16gb.img`，含 8/12/16 GB 自动识别）；`ShengSurfaceMode.exe` 修托盘切换分辨率后缩小；15 个签名驱动 `pnputil` 全量更新；单槽双系统 `--flash-uefi dualboot` 原地升级 |
 | v1.8.0 | `66404f54…` | **DXVA AV1 硬解**（Iris v3 VPU，D3D11 DXVA AV1 Profile0 8/10-bit + OBU 合成器，B 站多层 GOP 花屏修复，Edge AV1 CPU 72-99% → 13-18%）；**Vulkan 零拷贝 Present-Only WSI**（无 VSync 帧节奏修正）；`Adreno740` 2.18.5.0；推荐平板内 `Update-OnTablet.bat` |
 | v1.8.1 | `66404f54…` | `install.bat` 管理员检测修复（`call :check_is_admin`）；`generate_payload.py` 更新并重新汉化；UEFI 与 v1.8.0 字节一致；推荐平板内 `Update-OnTablet.bat` 升级 |
+| v1.9.2 | `66404f54…` | 内置官方 platform-tools r37.0.4；`M80pKeys.sys` 替换笔侧键过滤（纯 WDM 下滤，去全局键盘钩子）；新增 `--action restore-android`（恢复原厂安卓 GPT）；UEFI 未变；**指纹 1.0.49 Engine 仍损坏 → 本仓库保持 1.0.46.0** |
 
 本仓库的 16GB 合并镜像：
 v1.1.0 / v1.1.2 → `4918fd74…`，v1.1.10 → `6d647f9e…`。
