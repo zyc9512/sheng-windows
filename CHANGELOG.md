@@ -1,5 +1,22 @@
 # Changelog
 
+## 2026-12-16 · 引导刷入包脚本修复（v1.9.2-hotfix2 重传）
+
+- `sheng-boot-flasher-v1.9.2-hotfix2-zh.zip` 重新上传：
+  - 大小 137,377,493 B（131.0 MiB）
+  - sha256 `21f08bfbf20a136149ceb6fb2984b065101010164c3254302908e2eaae25e91c`
+- 修复 `INSTALL.bat`：`-Root "%~dp0"` 尾反斜杠转义引号 → PowerShell 收到带 `"` 的路径 →
+  `Test-Path : 路径中具有非法字符`。改为不传 `-Root`，脚本用 `$PSScriptRoot`
+- 修复 `install-boot.ps1`：
+  - `$Root = $Root.Trim().Trim('"').TrimEnd('\')` 清理引号
+  - `fastboot fetch` 设备不支持（`Unable to get max-fetch-size`）时不再因 `ErrorActionPreference=Stop` 中断，改为警告并继续刷写
+  - 新增 `Invoke-Fb` 包装，所有 fastboot 调用的 stderr 不再抛异常（此前 `fastboot getvar`/`reboot` 的 `Finished. Total time` 也会炸）
+  - 菜单循环增加 EOF 保护（重定向输入不再死循环）
+- `README.txt`：payload 名从 `boot_kshimc_v1.9.2-hotfix2_*` 更正为 `boot_kshimc_v1.7.4_*`
+- `docs/16` §0、`docs/18` §5 同步新哈希与修复说明
+- 上游基线不变（v1.9.2-hotfix2），安装器包未改动
+
+
 ## 2026-12-16 · 同步上游 v1.9.2-hotfix2
 
 - 发布 [`v1.9.2-hotfix2-zh-split`](https://github.com/zyc9521/sheng-windows/releases/tag/v1.9.2-hotfix2-zh-split)：
