@@ -21,3 +21,10 @@
 
 > 每次同步上游后：先对比上游这些文件，按「汉化 + findstr + 自定义 GPT」三步重新应用，
 > 再 `Compress-Archive` 打包并更新 Release 与 `docs/16` 的 sha256。
+
+## 2026-12-18：升级到 v1.9.2-hotfix3 基线
+
+在本地化版上叠加 hotfix3 上游修改：
+- `_pe_find_volume` 改 for 循环（上游 #61；同时清掉上游仍残留的单系统 `findstr /n`，生成脚本 findstr=0）
+- 每次 `diskpart set-id/rescan` 后调用 `WinShengGptFix --fix-disk`（#65）
+- DISM `ScratchDir` 改用 `%SRC%\WinSheng\PeScratch`、`LogPath` 指向 `%SRC%`（离开 WinPE 内存盘）

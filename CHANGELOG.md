@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-18 · 同步上游 v1.9.2-hotfix3（合并指纹方案 v1.0.46.0）
+
+- 发布 [`v1.9.2-hotfix3-zh-split](https://github.com/zyc9512/sheng-windows/releases/tag/v1.9.2-hotfix3-zh-split)：
+- `sheng-windows-installer-v1.9.2-hotfix3-zh.zip`（281.9 MB，`e29847790902ad5fda8524da2f528aaabbc48de05b963574aebd1ac4f93e44ef`）
+- `sheng-boot-flasher-v1.9.2-hotfix3-zh.zip`（131.0 MB，`16f14eb915b7ef209a177205a8258a6ac83a72d6ddd467e67d3db824637e7d4a`）
+- 上游 hotfix3：WinPE 黑屏进 9008 修复（`--fix-disk`、DISM Scratch/Log 移出内存盘、移除 wpeinit）、缺 findstr 修复（#61）、NanosicKeyboard 2.8.3.0 / NovatekTouch / ShengControlCenter 288Hz
+- **指纹方案继续合并**：hotfix3 的 1.0.49 `WinShengFpcEngine.dll` 仍损坏 → 整目录覆盖为 **v1.0.46.0**（Engine `191448` B）
+- **UEFI 有更新**：hotfix3 官方 UEFI 为 `31012588…` / `a1b9ad56…` / `e305dace…`（安装器 dist 与 dualboot 模式使用）；kShimC payload 仍是旧 Windows-only FD（`1c8afc2e…`）
+- 自定义 GPT 补丁与 OEM 设备图注入保留；`generate_payload.py` 更新到 hotfix3 基线（保留汉化与 no-findstr）；仓库 `installer/` 同步；docs 16/08/15/18、README、installer README 更新
+
 ## 2026-12-16 · 仓库纳入 installer/ 与 flasher/ 脚本；安装器 no-findstr 修复重传
 
 - 新增仓库目录 `installer/`（`install.bat`、`generate_payload.py`、`restore_android.py`、`gen_dual_gpt.py`）与 `flasher/`（`INSTALL.bat`、`install-boot.ps1`）

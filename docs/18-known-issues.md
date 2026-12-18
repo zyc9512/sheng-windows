@@ -116,3 +116,20 @@ winstage 10 GiB，userdata 起点 0x2F3900）会被拒绝。已在安装包内�
 - `restore_android.py`：允许 `windata`
 - `gen_dual_gpt.py`：winstage 允许 10 GiB；userdata 对齐放宽（`0x2F3900`）
 - 源码已纳入仓库 `installer/` 与 `flasher/` 目录（每次同步沿用）
+
+## 7. v1.9.2-hotfix3 同步记录（2026-12-18）
+
+上游 hotfix3 变更（已合并）：
+- `generate_payload.py`：WinPE 部署第 3 步黑屏进 9008 修复（#65）—— 每次 `diskpart set-id/rescan` 后加 `WinShengGptFix --fix-disk`；DISM `ScratchDir`/`LogPath` 移到 `%SRC%`/`WIN_DRV\WinSheng\PeScratch`，不占 32 MiB WinPE 内存盘；`_pe_find_volume` 改用 for 循环（#61，不再依赖 `findstr`）
+- `WinShengGptFix.exe` 卷/盘探测容错（#61）
+- NanosicKeyboard v2.8.3.0、NovatekTouch、ShengControlCenter（可选 288 Hz 触摸板平滑）
+
+本仓库保留项：
+- **指纹方案（上次合并）**：hotfix3 的 `FpcFingerprint/WinShengFpcEngine.dll` 仍为损坏的 1.0.49（8,6xx B）→ 整目录覆盖为 **v1.0.46.0**（Engine `191448` B），由 `WinShengInit.ps1` STEP5G_FPC 自动安装
+- 自定义 GPT 补丁（`restore_android.py` 允许 `windata`；`gen_dual_gpt.py` winstage 允许 10 GiB、userdata 对齐放宽）
+- `generate_payload.py`：在我们维护版（汉化 + no-findstr）上叠加 hotfix3 全部上游修改，生成脚本中 `findstr` 仍为 **0**（顺手清掉上游残留的单系统 `findstr /n`）
+- OEM 设备图注入 STEP5H_OEMINFO 保留
+
+重传包：
+- `sheng-windows-installer-v1.9.2-hotfix3-zh.zip`：`e29847790902ad5fda8524da2f528aaabbc48de05b963574aebd1ac4f93e44ef`
+- `sheng-boot-flasher-v1.9.2-hotfix3-zh.zip`：`16f14eb915b7ef209a177205a8258a6ac83a72d6ddd467e67d3db824637e7d4a`
