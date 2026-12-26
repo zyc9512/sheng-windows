@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-27 · docs/19：上游驱动同步（WinPE 离线注入，kShimC 三系统）
+
+- 对齐上游 v2.1.4.2 包（sha256 `38ac10d8…`）并逐文件比对 `dist/`：964 文件，仅 `drivers/QcomBt7850` 3 文件不同（本地为 2.1.10.0）
+- 新增 docs/19：`fastboot boot UEFI-sheng-16gb.img` 临时 UEFI + winstage WinPE staging + `WinShengPeDrivers.cmd` 对 win11 卷 DISM 离线注入 → 重建 ESP → 回 kShimC 菜单（`boot_a` 全程不动）
+- 说明为何不用上游 `install.sh --update-drivers`（会 erase ESP + 原地更新 UEFI，只识别官方单槽 dualboot）；备选 `Update-OnTablet.bat -SkipUefi`
+- docs/00-index：对齐基线 v1.7.4 → v2.1.4.2，新增文档 19 行
+
 ## 2026-12-25/26 · 同步上游 v2.1.4.2（合并 QcomBt 2.1.10.0；指纹改为上游 1.0.50.5）
 
 - 发布 [`v2.1.4.2-zh-split](https://github.com/zyc9512/sheng-windows/releases/tag/v2.1.4.2-zh-split)：
