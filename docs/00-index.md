@@ -4,7 +4,7 @@
 运行 **Windows 11 ARM64 26H2** 的完整流程、脚本与踩坑。
 
 - 上游工程：[`SharkyWoA/SharkyWoA-sheng`](https://github.com/SharkyWoA/SharkyWoA-sheng)（UEFI / 驱动 / 一键安装器，AGPL-3.0）
-- 当前对齐基线：**v1.7.4**（2026-12-11）
+- 当前对齐基线：**v2.1.4.2**（2026-12-23）
 - 本仓库补充：无 Linux/macOS 主机实操、16 GB 内存映射历史方案、三种开机方案对比、指纹驱动、故障排查
 
 ---
@@ -62,6 +62,7 @@ C. 引导方案
 | 16 | [boot-options](16-boot-options.md) | **三种开机方案对比、选择、切换** | ✅ |
 | 17 | [sync-playbook](17-sync-playbook.md) | 上游同步标准流程（含仓库排版刷新） | ✅ |
 | 18 | [known-issues](18-known-issues.md) | 已知问题（v1.9.0 暂缓：指纹 DLL 损坏 / Settings 配图缺失） | 📝 |
+| 19 | [winpe-offline-driver-sync](19-winpe-offline-driver-sync.md) | 上游驱动同步：WinPE 离线注入（kShimC 三系统版） | 📝 方案 |
 
 ---
 
