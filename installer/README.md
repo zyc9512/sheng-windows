@@ -28,3 +28,9 @@
 - `_pe_find_volume` 改 for 循环（上游 #61；同时清掉上游仍残留的单系统 `findstr /n`，生成脚本 findstr=0）
 - 每次 `diskpart set-id/rescan` 后调用 `WinShengGptFix --fix-disk`（#65）
 - DISM `ScratchDir` 改用 `%SRC%\WinSheng\PeScratch`、`LogPath` 指向 `%SRC%`（离开 WinPE 内存盘）
+
+## 2026-12-26：升级到 v2.1.4.2 基线
+
+- `generate_payload.py` / `install.bat` 换到 v2.1.4.2 基线（上游已自带 pe_guard、no-findstr、PE 审计、OpenCL）
+- 保留汉化、2 项引导方案、自定义 GPT 补丁（`restore_android.py` 允许 `windata`；`gen_dual_gpt.py` winstage 10 GiB + userdata 对齐放宽）
+- 指纹不再覆盖：使用上游 `FpcFingerprint/` 1.0.50.5

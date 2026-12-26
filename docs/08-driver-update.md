@@ -90,6 +90,7 @@ dism /English /Image:W:\ /ScratchDir:W:\WinSheng\PeScratch ^
 | v1.9.2 | `66404f54…` | 内置官方 platform-tools r37.0.4；`M80pKeys.sys` 替换笔侧键过滤（纯 WDM 下滤，去全局键盘钩子）；新增 `--action restore-android`（恢复原厂安卓 GPT）；UEFI 未变；**指纹 1.0.49 Engine 仍损坏 → 本仓库保持 1.0.46.0** |
 | v1.9.2-hotfix2 | `66404f54…` | `restore_android.py` 补全非 LUN0 分区名（`xbl_sc_logs` 等）并逐 LUN 校验 `last_parti`；`gen_dual_gpt.py` 支持多套 stock Disk GUID；UEFI 未变；指纹 1.0.49 仍损坏（8,648 B）→ 保持 1.0.46.0 |
 | v1.9.2-hotfix3 | `66404f54…` | WinPE 部署修复（`--fix-disk` after set-id/rescan、DISM ScratchDir/LogPath 移出内存盘、移除 wpeinit）；`findstr` 缺失预检修复；NanosicKeyboard 2.8.3.0、NovatekTouch、ShengControlCenter 288Hz；**指纹 1.0.49 仍损坏 → 保持 1.0.46.0** |
+| v2.1.4.2 | `f6e58f04…` | USB HID 误复位修正；N-7 96 项 GPT；三种 UEFI + Adreno740 重编；CPU 反馈/Android USB；**指纹改用上游 1.0.50.5**；合并 QcomBt7850 2.1.10.0 |
 
 本仓库的 16GB 合并镜像：
 v1.1.0 / v1.1.2 → `4918fd74…`，v1.1.10 → `6d647f9e…`。

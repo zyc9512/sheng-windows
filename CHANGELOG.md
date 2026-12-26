@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-25/26 · 同步上游 v2.1.4.2（合并 QcomBt 2.1.10.0；指纹改为上游 1.0.50.5）
+
+- 发布 [`v2.1.4.2-zh-split](https://github.com/zyc9512/sheng-windows/releases/tag/v2.1.4.2-zh-split)：
+- `sheng-windows-installer-v2.1.4.2-zh.zip`（283.2 MB，`051271905d3198a8a045d7edf13330cbb755e977a55be9bc17625d953269fba9`）
+- `sheng-boot-flasher-v2.1.4.2-zh.zip`（131.0 MB，`8ed96144e76d6339778ddb7809c1d16fe8adce8df1b1c9886b68c9d880ffdc49`）
+- 上游 v2.1.4.2：USB HID 误复位修正、N-7 96 项 GPT、直供电触发、三容量 UEFI/Adreno740 重编、CPU 反馈/Android USB
+- 合并 QcomBt7850 **2.1.10.0**（来自 `zyc9512/SharkyWoA-sheng` 的 `bt-v2.1.10.0`，CPU 高占用修复）
+- **指纹修正**：上游 1.0.50.5 已正常（Engine 9,160 B 为有效 ARM64 PE）→ 正常合并上游 `FpcFingerprint/`，停用 1.0.46.0 覆盖
+- 自定义 GPT 补丁与 OEM 注入保留；UEFI 已更新（kShimC payload 仍为旧 Windows-only FD）
+
 ## 2026-12-18 · 同步上游 v1.9.2-hotfix3（合并指纹方案 v1.0.46.0）
 
 - 发布 [`v1.9.2-hotfix3-zh-split](https://github.com/zyc9512/sheng-windows/releases/tag/v1.9.2-hotfix3-zh-split)：

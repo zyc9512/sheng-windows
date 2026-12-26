@@ -82,8 +82,8 @@ tools/                   GPU 视频处理器测试工具
 | 用 kShimC 自定义菜单 | [12 kShimC](docs/12-kshimc-menu.md) |
 | A/B 切槽 / 回退 | [05 引导链](docs/05-boot-chain.md) |
 | **一键切换开机方案（A/B/C）** | `scripts/switch-boot-mode.bat`（见 [16](docs/16-boot-options.md) §6） |
-| **只换开机菜单**（官方 Sharky / kShimC，8/12/16GB） | [https://github.com/zyc9512/sheng-windows/releases/tag/v1.9.2-hotfix3-zh-split](https://github.com/zyc9512/sheng-windows/releases/tag/v1.9.2-hotfix3-zh-split) → `sheng-boot-flasher-v1.9.2-hotfix3-zh.zip` |
-| **装/更新 Windows**（汉化安装器，含 Python/fastboot） | [https://github.com/zyc9512/sheng-windows/releases/tag/v1.9.2-hotfix3-zh-split](https://github.com/zyc9512/sheng-windows/releases/tag/v1.9.2-hotfix3-zh-split) → `sheng-windows-installer-v1.9.2-hotfix3-zh.zip` |
+| **只换开机菜单**（官方 Sharky / kShimC，8/12/16GB） | [https://github.com/zyc9512/sheng-windows/releases/tag/v2.1.4.2-zh-split](https://github.com/zyc9512/sheng-windows/releases/tag/v2.1.4.2-zh-split) → `sheng-boot-flasher-v2.1.4.2-zh.zip` |
+| **装/更新 Windows**（汉化安装器，含 Python/fastboot） | [https://github.com/zyc9512/sheng-windows/releases/tag/v2.1.4.2-zh-split](https://github.com/zyc9512/sheng-windows/releases/tag/v2.1.4.2-zh-split) → `sheng-windows-installer-v2.1.4.2-zh.zip` |
 | 指纹（Windows Hello） | [15 指纹](docs/15-fingerprint.md) |
 | 只装指纹驱动（不影响其他） | [15 · 独立安装包](docs/15-fingerprint.md) |
 | 出问题（蓝屏/Device Error/回滚） | [07 排障](docs/07-troubleshooting.md) |

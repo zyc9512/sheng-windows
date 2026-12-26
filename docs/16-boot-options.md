@@ -5,12 +5,12 @@
 
 ---
 
-## 0. 一键包（v1.9.2-hotfix3，已拆分为两个）
+## 0. 一键包（v2.1.4.2，已拆分为两个）
 
 | 包 | 用途 | 大小 | sha256 |
 |---|---|---|---|
-| [sheng-boot-flasher-v1.9.2-hotfix3-zh.zip](https://github.com/zyc9512/sheng-windows/releases/tag/v1.9.2-hotfix3-zh-split/download/v1.9.2-hotfix3-zh-split/sheng-boot-flasher-v1.9.2-hotfix3-zh.zip) | **只换开机菜单**：官方 Sharky / kShimC，8/12/16 GB | 131.0 MB | `16f14eb915b7ef209a177205a8258a6ac83a72d6ddd467e67d3db824637e7d4a` |
-| [sheng-windows-installer-v1.9.2-hotfix3-zh.zip](https://github.com/zyc9512/sheng-windows/releases/tag/v1.9.2-hotfix3-zh-split/download/v1.9.2-hotfix3-zh-split/sheng-windows-installer-v1.9.2-hotfix3-zh.zip) | **只装/更新 Windows**：汉化安装器 + 内置 Python/fastboot + OEM 设备图 + 指纹 v1.0.46.0 | 281.9 MB | `e29847790902ad5fda8524da2f528aaabbc48de05b963574aebd1ac4f93e44ef` |
+| [sheng-boot-flasher-v2.1.4.2-zh.zip](https://github.com/zyc9512/sheng-windows/releases/tag/v2.1.4.2-zh-split/download/v2.1.4.2-zh-split/sheng-boot-flasher-v2.1.4.2-zh.zip) | **只换开机菜单**：官方 Sharky / kShimC，8/12/16 GB | 131.0 MB | `8ed96144e76d6339778ddb7809c1d16fe8adce8df1b1c9886b68c9d880ffdc49` |
+| [sheng-windows-installer-v2.1.4.2-zh.zip](https://github.com/zyc9512/sheng-windows/releases/tag/v2.1.4.2-zh-split/download/v2.1.4.2-zh-split/sheng-windows-installer-v2.1.4.2-zh.zip) | **只装/更新 Windows**：汉化安装器 + 指纹(上游 1.0.50.5) + QcomBt 2.1.10.0 + OEM 设备图 | 283.2 MB | `051271905d3198a8a045d7edf13330cbb755e977a55be9bc17625d953269fba9` |
 
 安装器流程（引导方案在单双系统之后，内存只问一次）：
 
@@ -22,12 +22,11 @@
 5) 按提示选择 ISO
 ```
 
-- 选 kShimC：启动器先刷 `payloads/<ram>/boot_kshimc_v1.7.4_<ram>.img`（Windows-only UEFI），再以 `--flash-uefi no` 运行安装器
-- 选官方：安装器以 `--flash-uefi dualboot` 原地写入官方菜单
-- **A/B 切槽已放弃**，仅保留上述两种
-- v1.9.2-hotfix3 上游：WinPE 部署黑屏 9008 修复（`--fix-disk`、DISM Scratch/Log 移出内存盘）、缺 `findstr` 修复、NanosicKeyboard 2.8.3.0 / NovatekTouch / ShengControlCenter 288Hz；**UEFI 已更新**（`31012588…` / `a1b9ad56…` / `e305dace…`）—— 安装器 dist 与 `--flash-uefi dualboot` 用新 UEFI；kShimC payload 仍为旧 Windows-only FD（`1c8afc2e…`）
-- **指纹方案（上次合并）**：1.0.49 的 `WinShengFpcEngine.dll` 仍损坏（8,6xx B）→ 继续用 **v1.0.46.0**（Engine `191448` B）覆盖 `FpcFingerprint/`，STEP5G_FPC 自动安装
-- 自定义 GPT 兼容补丁保留（`windata`、winstage 10 GiB、userdata `0x2F3900` 对齐放宽）；`generate_payload.py` 已更新到 hotfix3 基线（保留 no-findstr）
+- v2.1.4.2 上游：USB HID 链路误复位修正、N-7 96 项 GPT 兼容、直供电触发、三种容量 UEFI + Adreno740 重编
+- **指纹**：上游已修复（1.0.50.5，Engine 9,160 B 为有效 ARM64 PE），本包直接使用上游 `FpcFingerprint/`，不再用 1.0.46.0 覆盖
+- **QcomBt7850 2.1.10.0**：合并自 `zyc9512/SharkyWoA-sheng` 的 `bt-v2.1.10.0`（CPU 占用修复）
+- 自定义 GPT 兼容补丁（`windata`、winstage 10 GiB、userdata `0x2F3900`）与 OEM 注入保留
+- UEFI：`e732a160…` / `f6e58f04…` / `f992e776…`（安装器 dist 与 dualboot 用新 UEFI）；kShimC payload 仍为旧 Windows-only FD
 
 ---
 

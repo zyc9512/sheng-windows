@@ -133,3 +133,12 @@ winstage 10 GiB，userdata 起点 0x2F3900）会被拒绝。已在安装包内�
 重传包：
 - `sheng-windows-installer-v1.9.2-hotfix3-zh.zip`：`e29847790902ad5fda8524da2f528aaabbc48de05b963574aebd1ac4f93e44ef`
 - `sheng-boot-flasher-v1.9.2-hotfix3-zh.zip`：`16f14eb915b7ef209a177205a8258a6ac83a72d6ddd467e67d3db824637e7d4a`
+
+## 8. v2.1.4.2 同步记录（2026-12-25 / 12-26 修正指纹）
+
+- 上游 v2.1.4.2：USB HID 链路误复位修正、小米 N-7 96 项 GPT、直供电触发；三容量 UEFI 与 Adreno740 重编；CPU 反馈 / Android USB
+- 合并 `zyc9512/SharkyWoA-sheng` 的 `bt-v2.1.10.0`：`QcomBt7850` 2.1.7.0 → **2.1.10.0**（证据门控自旋 + 占空比封顶）
+- **指纹（2026-12-26 修正）**：上游 1.0.50.5 已修复（`WinShengFpcEngine.dll` 9,160 B 是有效 ARM64 PE）；改为正常合并上游 `FpcFingerprint/`，停用 1.0.46.0 覆盖
+- 自定义 GPT 补丁（`windata`/winstage 10 GiB/userdata `0x2F3900`）与 OEM STEP5H_OEMINFO 保留
+- UEFI 更新：`e732a160…`/`f6e58f04…`/`f992e776…`；kShimC payload 仍是旧 Windows-only FD（`1c8afc2e…`）
+- 重传：`sheng-windows-installer-v2.1.4.2-zh.zip` sha256 `051271905d3198a8a045d7edf13330cbb755e977a55be9bc17625d953269fba9`；`sheng-boot-flasher-v2.1.4.2-zh.zip` sha256 `8ed96144e76d6339778ddb7809c1d16fe8adce8df1b1c9886b68c9d880ffdc49`
