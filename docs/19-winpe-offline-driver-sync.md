@@ -1,7 +1,7 @@
-# 19 · 上游驱动同步：WinPE 离线注入（kShimC 三系统版）
+# 19 · 上游驱动同步：WinPE 离线注入（kShimC 三系统扩展·16GB）
 
 > 日期：2026-12-27 · 对齐上游：**v2.1.4.2**（2026-12-23）· 状态：**方案定稿，待实机验证**
-> 适用：`boot_a` = kShimC-3OS 三系统菜单（Android / macOS / Windows）、`current-slot: a` 的 sheng 16 GB / 1 TB
+> 适用：`boot_a` = kShimC 项目的三系统扩展 kShimC-3OS（Android / macOS / Windows，16GB）、`current-slot: a` 的 sheng 16 GB / 1 TB
 
 ## 1. 目标
 
