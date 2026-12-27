@@ -131,6 +131,8 @@ fastboot flash boot_b UEFI-sheng-16gb.img
 
 ## 4. 方案 C：kShimC 多启动菜单
 
+> 说明：**kShimC 与 kShimC-3OS 是同一个项目**（kShimC4sheng 的 sheng 版）。初版 kShimC 只支持 **Android + Windows 双系统**（8/12/16GB 三套镜像，`boot_kshimc_v1.7.4_<ram>.img`）；**kShimC-3OS** 是同一项目的**三系统扩展**（Android + macOS + Windows，仅 16GB，`boot_kshimc_3os_16gb.img`，图形菜单、第 3 项 Windows+图标、默认启动=上次启动的系统，见 §4.1）。
+
 ### 原理
 
 ```
@@ -168,6 +170,25 @@ fastboot reboot
 - 体积大（≈53 MB），`boot_a` 分区需足够（本机 128 MB）
 
 ---
+
+
+### 4.1 kShimC 三系统扩展（kShimC-3OS，仅 16 GB）
+
+与初版 kShimC 同一项目、同一套 kShimC runtime 的扩展版，只是换了打包内容与 UI/默认逻辑：
+
+| 项 | 初版 kShimC | kShimC 三系统扩展（kShimC-3OS） |
+|---|---|---|
+| 菜单项 | Android / Windows | Android / macOS / Windows（图形 Atlas 菜单，8 s 倒计时） |
+| 容量 | 8 / 12 / 16 GB | 仅 16 GB |
+| 镜像 | `payloads\<ram>\boot_kshimc_v1.7.4_<ram>.img`（55,582,720 B） | `payloads\16gb\boot_kshimc_3os_16gb.img`（131,080,192 B，sha256 `c858c5dd…a79e5`） |
+| macOS 项 | 无 | UniXNU `sheng-uefi`（内嵌 `UNXNFAT1` payload；需设备已有 `unixnu` 分区与 macOS 根镜像） |
+| Windows 项 | Windows-only UEFI 载荷 | 同左；菜单显示 **Windows** + Windows 图标（不再显示 Linux） |
+| 默认启动 | Android（固定） | **上次启动的系统**（SDAM 记录；无记录回退 Android） |
+| 选择方式 | 音量键 + 电源键 | 同左（音量 +/- 选择，电源键确认） |
+
+- 刷入：`INSTALL.bat` 菜单选 **3**（kShimC-3OS 三系统·16GB）→ 确认 YES → 写 `boot_a`；或 `fastboot flash boot_a boot_kshimc_3os_16gb.img`。
+- 只写 `boot_a`，不动 GPT / `boot_b` / `unixnu` / Windows 分区。
+- 回滚：刷回 `payloads\<ram>\boot_kshimc_v1.7.4_<ram>.img` 或 `boot_sharky_dualboot_<ram>.img`。
 
 ## 5. 怎么选（决策树）
 
