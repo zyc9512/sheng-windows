@@ -1,8 +1,8 @@
 # Changelog
 
-## 2026-12-27 · v2.1.4.2-zh-split 重传（kShimC-3OS + docs/19）
+## 2026-12-27 · v2.1.4.2-zh-split 重传（kShimC 三系统扩展 kShimC-3OS + docs/19）
 
-- `sheng-boot-flasher-v2.1.4.2-zh.zip` 217.2 MB `2657d7eb…881`：新增 `payloads/16gb/boot_kshimc_3os_16gb.img`（Android / macOS / Windows，上次启动为默认，Windows 名称+图标），INSTALL.bat 菜单选 3
+- `sheng-boot-flasher-v2.1.4.2-zh.zip` 217.2 MB `2657d7eb…881`：kShimC 项目新增三系统扩展（与初版 kShimC 同一项目；初版为 Android+Windows 双系统）：`payloads/16gb/boot_kshimc_3os_16gb.img`（Android / macOS / Windows，上次启动为默认，Windows 名称+图标），INSTALL.bat 菜单选 3
 - `sheng-windows-installer-v2.1.4.2-zh.zip` 276.0 MB `43dd1370…ec8`：新增 `installer-pack/docs/19-winpe-offline-driver-sync.md`
 
 ## 2026-12-27 · docs/19：上游驱动同步（WinPE 离线注入，kShimC 三系统）
