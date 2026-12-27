@@ -19,12 +19,12 @@
 |---|---|---|---|
 | **官方 Sharky 原生菜单**（推荐，当前形态） | Windows / HyperOS / FASTBOOT | 菜单里直接选，无需电脑 | 日常双系统，单槽 dualboot（v1.6.0+） |
 | **官方 Sharky + A/B 切槽** | 传统双槽，菜单跟随活跃槽 | `fastboot --set-active=a/b` | 需要两套独立引导、保留回退槽 |
-| **kShimC 多启动** | Android / Windows（8 s 倒计时） | 菜单直接选，无需电脑 | 不想依赖 A/B 切槽、要自定义菜单 |
+| **kShimC 多启动**（同一项目：初版双系统 / 三系统扩展·16GB） | 初版：Android / Windows（8 s 倒计时）；三系统扩展：Android / macOS / Windows（默认=上次启动） | 菜单直接选，无需电脑 | 不想依赖 A/B 切槽、要自定义菜单 / 三系统 |
 
 ```
                  ┌─ 官方单槽 dualboot（BootShim.Dualboot + patch_dualboot.py）→ boot_a 内嵌 UEFI
  boot_a 放什么 ──┼─ 官方 A/B（UEFI 写槽 + fastboot --set-active）             → 两槽互备
-                 └─ kShimC（自定义 shim + 原厂内核 + UEFI 载荷）              → 自绘菜单
+                 └─ kShimC（同一项目；自定义 shim + 原厂内核 + UEFI 载荷）    → 自绘菜单（初版双系统 / 三系统扩展）
 ```
 
 ---
@@ -82,7 +82,7 @@ tools/                   GPU 视频处理器测试工具
 | 用 kShimC 自定义菜单 | [12 kShimC](docs/12-kshimc-menu.md) |
 | A/B 切槽 / 回退 | [05 引导链](docs/05-boot-chain.md) |
 | **一键切换开机方案（A/B/C）** | `scripts/switch-boot-mode.bat`（见 [16](docs/16-boot-options.md) §6） |
-| **只换开机菜单**（官方 Sharky / kShimC，8/12/16GB） | [https://github.com/zyc9512/sheng-windows/releases/tag/v2.1.4.2-zh-split](https://github.com/zyc9512/sheng-windows/releases/tag/v2.1.4.2-zh-split) → `sheng-boot-flasher-v2.1.4.2-zh.zip` |
+| **只换开机菜单**（官方 Sharky / kShimC：初版 Android+Windows 双系统 8/12/16GB，kShimC 三系统扩展 Android+macOS+Windows 16GB） | [https://github.com/zyc9512/sheng-windows/releases/tag/v2.1.4.2-zh-split](https://github.com/zyc9512/sheng-windows/releases/tag/v2.1.4.2-zh-split) → `sheng-boot-flasher-v2.1.4.2-zh.zip` |
 | **装/更新 Windows**（汉化安装器，含 Python/fastboot） | [https://github.com/zyc9512/sheng-windows/releases/tag/v2.1.4.2-zh-split](https://github.com/zyc9512/sheng-windows/releases/tag/v2.1.4.2-zh-split) → `sheng-windows-installer-v2.1.4.2-zh.zip` |
 | 指纹（Windows Hello） | [15 指纹](docs/15-fingerprint.md) |
 | 只装指纹驱动（不影响其他） | [15 · 独立安装包](docs/15-fingerprint.md) |
