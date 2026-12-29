@@ -91,6 +91,7 @@ dism /English /Image:W:\ /ScratchDir:W:\WinSheng\PeScratch ^
 | v1.9.2-hotfix2 | `66404f54…` | `restore_android.py` 补全非 LUN0 分区名（`xbl_sc_logs` 等）并逐 LUN 校验 `last_parti`；`gen_dual_gpt.py` 支持多套 stock Disk GUID；UEFI 未变；指纹 1.0.49 仍损坏（8,648 B）→ 保持 1.0.46.0 |
 | v1.9.2-hotfix3 | `66404f54…` | WinPE 部署修复（`--fix-disk` after set-id/rescan、DISM ScratchDir/LogPath 移出内存盘、移除 wpeinit）；`findstr` 缺失预检修复；NanosicKeyboard 2.8.3.0、NovatekTouch、ShengControlCenter 288Hz；**指纹 1.0.49 仍损坏 → 保持 1.0.46.0** |
 | v2.1.4.2 | `f6e58f04…` | USB HID 误复位修正；N-7 96 项 GPT；三种 UEFI + Adreno740 重编；CPU 反馈/Android USB；**指纹改用上游 1.0.50.5**；合并 QcomBt7850 2.1.10.0 |
+| 2026-12-28 桌面包 | `f08e3842…` | 新版 SMBIOS 板载设备/内存/面板信息（仅 `SmBiosTableDxe` 变化）；12 GB FD `f08e3842…`、16 GB FD `60f76d40…`；**kShimC-3OS 已内嵌 16 GB 新版 UEFI**，见 [20](20-uefi-kshimc3os-merge.md) |
 
 本仓库的 16GB 合并镜像：
 v1.1.0 / v1.1.2 → `4918fd74…`，v1.1.10 → `6d647f9e…`。
@@ -123,4 +124,3 @@ powershell -ExecutionPolicy Bypass -File .\FixWcn7850PciePm.ps1
 v1.1.10 的包里新增了 `installer/install.bat`，可以直接在 Windows 上双击，
 选择「更新所有驱动 + UEFI」。本仓库 `docs/01` 里那套 MSYS2/Python 手工工具链，
 只在我们当时（v1.1.0，还没有 install.bat）才有必要。
-

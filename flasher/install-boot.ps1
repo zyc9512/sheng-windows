@@ -1,27 +1,17 @@
 ﻿# install-boot.ps1 - 一键刷入开机菜单（仅引导刷写，不含 Windows 安装）
 #   1) 官方 Sharky 原生菜单（单槽 dualboot）
 #   2) 多系统 kShimC 菜单（Android/Windows，Windows 项直接进系统）
+#   3) kShimC-3OS 三系统菜单（Android/macOS/Windows，仅 16GB；默认=上次启动）
 param([string]$Root = '')
 
 $ErrorActionPreference = 'Stop'
 if ([string]::IsNullOrWhiteSpace($Root)) { $Root = $PSScriptRoot }
-$Root = $Root.Trim().Trim('"').TrimEnd('\')
+$Root = $Root.TrimEnd('\')
 $PayloadRoot = Join-Path $Root 'payloads'
 
 function Say($m) { Write-Host $m }
 function Warn($m) { Write-Host $m -ForegroundColor Yellow }
 function Err($m) { Write-Host $m -ForegroundColor Red }
-
-function Invoke-Fb {
-    param([Parameter(ValueFromRemainingArguments = $true)][string[]]$FbArgs)
-    $prev = $ErrorActionPreference
-    $ErrorActionPreference = 'Continue'
-    $out = @()
-    try { $out = & $script:Fb @FbArgs 2>&1 } catch { $out = @($_.Exception.Message) }
-    $rc = $LASTEXITCODE
-    $ErrorActionPreference = $prev
-    return [pscustomobject]@{ Out = @($out); Code = $rc }
-}
 
 function Get-Fastboot {
     $c = Get-Command fastboot -ErrorAction SilentlyContinue
@@ -33,15 +23,15 @@ function Get-Fastboot {
 }
 
 function Get-Device {
-    $r = Invoke-Fb devices
-    $line = $r.Out | Where-Object { ([string]$_) -match '\s+fastboot\s*$' } | Select-Object -First 1
-    if ($line) { return ([string]$line -split '\s+')[0] }
+    $out = & $script:Fb devices 2>&1
+    $line = $out | Where-Object { $_ -match '\s+fastboot\s*$' } | Select-Object -First 1
+    if ($line) { return ($line -split '\s+')[0] }
     return $null
 }
 
 function Get-Slot {
-    $r = Invoke-Fb getvar current-slot
-    if ((($r.Out | Out-String)) -match 'current-slot:\s*(\w)') { return $Matches[1] }
+    $out = & $script:Fb getvar current-slot 2>&1
+    if (($out | Out-String) -match 'current-slot:\s*(\w)') { return $Matches[1] }
     return '?'
 }
 
@@ -70,14 +60,13 @@ function Backup($slot) {
     $dst = Join-Path $Root ("boot_{0}.backup.img" -f $slot)
     Say "尝试备份 boot_$slot -> $dst"
     $tmp = "$dst.part"
-    $r = Invoke-Fb fetch "boot_$slot" "$tmp"
-    foreach ($l in $r.Out) { Say "  $l" }
-    if ((Test-Path -LiteralPath $tmp) -and ((Get-Item -LiteralPath $tmp).Length -gt 1024)) {
+    & $script:Fb fetch "boot_$slot" "$tmp" 2>&1 | ForEach-Object { Say "  $_" }
+    if ((Test-Path -LiteralPath $tmp) -and ((Get-Item $tmp).Length -gt 1024)) {
         Move-Item -LiteralPath $tmp -Destination $dst -Force
-        Say ("[OK] 已备份 {0:N0} B  sha256 {1}" -f (Get-Item -LiteralPath $dst).Length, (Sha $dst))
+        Say ("[OK] 已备份 {0:N0} B  sha256 {1}" -f (Get-Item $dst).Length, (Sha $dst))
     } else {
         Remove-Item -LiteralPath $tmp -Force -ErrorAction SilentlyContinue
-        Warn ("当前 fastboot 不支持 fetch，未能自动备份 boot_$slot（继续刷写）。")
+        Warn '当前 fastboot 不支持 fetch；请自行保留原 boot 镜像作为备份。'
     }
 }
 
@@ -118,11 +107,10 @@ function FlashFile($relPath, $slot) {
     if (-not (Get-Device)) { Err '未检测到 fastboot 设备（平板进 fastboot 后重试）'; return }
     if (-not (Confirm "把 $name 刷入 boot_$slot（覆盖当前引导）")) { Say '已取消'; return }
     Backup $slot
-    $r = Invoke-Fb flash "boot_$slot" "$path"
-    foreach ($l in $r.Out) { Say "  $l" }
-    if ($r.Code -ne 0) { Err "刷入失败（exit $($r.Code)）"; return }
+    & $script:Fb flash "boot_$slot" "$path" 2>&1 | ForEach-Object { Say "  $_" }
+    if ($LASTEXITCODE -ne 0) { Err "刷入失败（exit $LASTEXITCODE）"; return }
     Say '[OK] 刷入完成'
-    if ((Read-Host '现在重启平板？[y/N]') -match '^(y|yes)$') { $null = Invoke-Fb reboot }
+    if ((Read-Host '现在重启平板？[y/N]') -match '^(y|yes)$') { & $script:Fb reboot 2>&1 | Out-Null }
 }
 
 function Show-Status {
@@ -133,7 +121,7 @@ function Show-Status {
     Say "序列号 : $dev"
     Say ("当前槽 : " + (Get-Slot))
     foreach ($s in 'a', 'b') {
-        $o = (Invoke-Fb getvar "partition-size:boot_$s").Out
+        $o = & $script:Fb getvar "partition-size:boot_$s" 2>&1
         Say ("boot_$s : " + (($o | Out-String).Trim()))
     }
     Say ''
@@ -157,9 +145,10 @@ function Show-Menu {
     Say '=========================================================='
     Say '  1) 官方 Sharky 原生菜单（Windows / HyperOS / FASTBOOT）'
     Say '  2) 多系统 kShimC 菜单（Android / Windows）'
-    Say '  3) 查看设备与 payload 状态'
-    Say '  4) 备份 boot_a / boot_b'
-    Say '  5) 恢复本地备份'
+    Say '  3) kShimC-3OS 三系统菜单（Android / macOS / Windows，仅 16GB）'
+    Say '  4) 查看设备与 payload 状态'
+    Say '  5) 备份 boot_a / boot_b'
+    Say '  6) 恢复本地备份'
     Say '  0) 退出'
     Say ''
 }
@@ -173,14 +162,13 @@ if (-not $script:Fb) {
 
 while ($true) {
     Show-Menu
-    $sel = Read-Host '请选择'
-    if ([string]::IsNullOrEmpty($sel) -and [Console]::IsInputRedirected) { return }
-    switch ($sel) {
+    switch (Read-Host '请选择') {
         '1' { $ram = Pick-Ram; FlashFile "$ram\boot_sharky_dualboot_$ram.img" 'a' }
         '2' { $ram = Pick-Ram; FlashFile "$ram\boot_kshimc_v1.7.4_$ram.img" 'a' }
-        '3' { Show-Status }
-        '4' { Backup 'a'; Backup 'b' }
-        '5' {
+        '3' { Say ''; Say 'kShimC-3OS 三系统菜单（Android / macOS / Windows）：仅支持 16GB 机型。'; FlashFile '16gb\boot_kshimc_3os_16gb.img' 'a' }
+        '4' { Show-Status }
+        '5' { Backup 'a'; Backup 'b' }
+        '6' {
             $files = @(Get-ChildItem $Root -Filter 'boot_*.backup.img' -ErrorAction SilentlyContinue)
             if (-not $files) { Warn '没有本地备份'; break }
             for ($i = 0; $i -lt $files.Count; $i++) { Say ("  {0}) {1}  {2:N0} B" -f ($i + 1), $files[$i].Name, $files[$i].Length) }

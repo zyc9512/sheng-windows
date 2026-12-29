@@ -1,5 +1,22 @@
 # Changelog
 
+## 2026-12-29 · kShimC-3OS 合并 2026-12-28 UEFI；引导刷写包重传
+
+- 桌面包 `SharkyWoA-sheng`（963 项校验通过）的 16 GB UEFI 已合并进 kShimC-3OS：
+  `payloads/16gb/boot_kshimc_3os_16gb.img` 新 sha256
+  `e59c66c7ea2587fec122850082fe5dff2279fa595477f1c1ad94f4ae82c5070a`（131,080,192 B）。
+- 新版 `SILICIUM_UEFI_16GB.fd` 为 `60f76d40ddc43d87a6638b2b19c4a48b1560b3c4452a77fd8efb167d2e4bee0c`。
+  与旧版相比仅 `SmBiosTableDxe` 模块变化，新增 SMBIOS 板载设备/内存/面板信息；构建日期 `12/28/2026`。
+- kShimC-3OS 保留原 Android / macOS / sheng-dtb / Attached Shim 载荷，仅替换 Windows UEFI；
+  Windows 项继续直接进入系统，不弹出 Sharky 菜单。合并及校验细节见 `docs/20-uefi-kshimc3os-merge.md`。
+- 引导刷写包 `sheng-boot-flasher-v2.1.4.2-zh.zip` 重传：226,859,120 B，sha256
+  `53f4cdc2c3978f0e07ad7f3dd8d3a380be7556200b8ced0422f19d2a46b17b0f`。
+  `flasher/install-boot.ps1` 与发布包对齐（新增菜单 3 kShimC-3OS）；`payloads/SHA256SUMS.txt` 已更新。
+- Windows 安装包 `sheng-windows-installer-v2.1.4.2-zh.zip` 未改动：
+  289,403,093 B，sha256 `6ae6b847d5533cc5770ca003ff9646495becfaea56b00b1fe49a0dd3d1a12248`。
+- 实机只刷写 `boot_a`，Windows 正常启动。首次封装曾漏写外层 FFS 文件 `State=0xF8` 导致黑屏，
+  修复后对照重封装 FD 与官方新版 FD 逐字节一致。
+
 ## 2026-12-27 · v2.1.4.2-zh-split 重传（kShimC 三系统扩展 kShimC-3OS + docs/19）
 
 - `sheng-boot-flasher-v2.1.4.2-zh.zip` 217.2 MB `2657d7eb…881`：kShimC 项目新增三系统扩展（与初版 kShimC 同一项目；初版为 Android+Windows 双系统）：`payloads/16gb/boot_kshimc_3os_16gb.img`（Android / macOS / Windows，上次启动为默认，Windows 名称+图标），INSTALL.bat 菜单选 3

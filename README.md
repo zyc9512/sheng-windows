@@ -4,7 +4,7 @@
 **Windows 11 ARM64 26H2** 的完整实践仓库：一键安装、开机方案选择、驱动/UEFI 升级、故障排查。
 
 上游工程：[`SharkyWoA/SharkyWoA-sheng`](https://github.com/SharkyWoA/SharkyWoA-sheng)（UEFI / 驱动 / 一键安装器，AGPL-3.0）
-当前对齐基线：**v1.7.4**（2026-12-11）
+当前对齐基线：**v2.1.4.2（驱动/安装器）+ 2026-12-28 UEFI（kShimC-3OS）**
 
 > ⚠️ 会改写 GPT、`boot_a`、`userdata`，**数据不可恢复**，先备份。
 > 仅供学习交流，风险自负；请勿转载上游文件到国内网盘/酷安。
@@ -90,18 +90,18 @@ tools/                   GPU 视频处理器测试工具
 
 ---
 
-## 🧭 版本对齐（v1.7.4）
+## 🧭 UEFI 版本对齐（2026-12-28 桌面包）
 
 | 文件 | sha256 |
 |---|---|
-| `UEFI-sheng-12gb.img` | `953f122cc12c18015389441ff64eda7da5cf95c0a529bf2f57ab5d376fab7633` |
-| `SILICIUM_UEFI_12GB.fd` | `66404f5431ced96f67494811b0e405438f6ce08376310cef9277d1fda14c1d9e` |
-| `UEFI-sheng-16gb.img`（官方） | `e5ee432596bd817e052ccd16a3067f064e4a63ceb885bde66e0344ec86c16e4f` |
-| `SILICIUM_UEFI_16GB.fd`（官方） | `1c8afc2eafe05238ae6584615ebb448df1a2106d6b3573e5cb95ed71d9915d3a` |
+| `UEFI-sheng-12gb.img` | `668077befa69723791ba6d61a5f4848b38c065a586959cb80edf258ca07eb885` |
+| `SILICIUM_UEFI_12GB.fd` | `f08e38427aa8e6fb529e4c422c3489625d1a2ac347383fc0b1be6f8f4cb04371` |
+| `UEFI-sheng-16gb.img`（官方） | `eab664bccbd3bc0e1d9efa80c88860eac49207d56e19746a35422f35c27bd55c` |
+| `SILICIUM_UEFI_16GB.fd`（官方） | `60f76d40ddc43d87a6638b2b19c4a48b1560b3c4452a77fd8efb167d2e4bee0c` |
 | `BootShim.Dualboot.bin` | `bdce7741283ea1cd50be2fd7390ef49fcac28014d26d3af1e34fae50146e04bd` |
 | `fpcsheng.elf`（指纹固件） | `4ea53ef678132a0114b6c1d276b8d526fff4ba0d9f7bb798505477984b70d88b` |
 
-> v1.7.4 起官方直接提供 16 GB UEFI，**不再需要手工合并静态表**（旧方案见 [06](docs/06-16gb-uefi.md)）。
+> kShimC-3OS 的 Windows 载荷已内嵌本版 16 GB UEFI，并保留“选择 Windows 后直接进系统”的 BdsDxe 补丁；构建/校验记录见 [20](docs/20-uefi-kshimc3os-merge.md)。
 
 ---
 
