@@ -90,6 +90,8 @@ winstage 10 GiB，userdata 起点 0x2F3900）会被拒绝。已在安装包内�
 
 ## 5. 引导刷入包脚本修复（2026-12-16，v1.9.2-hotfix2 重传）
 
+> 下表是历史行为。v1.0.3 引导包已于 2027-01-01 再次修正路径和备份异常。现版**不会在备份失败后自动继续**，详见 [引导脚本](../flasher/README.md)。
+
 | 问题 | 根因 | 修复 |
 |---|---|---|
 | `Test-Path : 路径中具有非法字符` | `INSTALL.bat` 的 `-Root "%~dp0"` 尾部 `\"` 转义引号，PowerShell 收到带 `"` 的根目录 | `INSTALL.bat` 不再传 `-Root`（脚本用 `$PSScriptRoot`）；`install-boot.ps1` 增加 `$Root.Trim().Trim('"').TrimEnd('\')` |

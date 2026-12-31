@@ -1,10 +1,16 @@
 # Changelog
 
+## 2027-01-01 · v1.0.3 引导包原地址修订
+
+- 修正发布包 `INSTALL.bat` 多传 `-Root` 引起的路径引号错误；改用 `$PSScriptRoot`。
+- 修正 Windows PowerShell 5.1 处理 fastboot 标准错误输出时意外退出的问题。设备明确不支持 `fetch` 时默认取消，仅已有独立备份才可输入 `SKIP`。其他备份失败停止刷写。
+- 旧引导包（`4cfde974…`）请重新下载。下方双包表已更新为修订后摘要。七个镜像、工具和 Windows 安装包不变。
+
 ## 2026-12-31 · 同步 v1.0.3（64 MiB SGVR 直启构建）并发布双包
 
 - 新增 Release [`v1.0.3-zh-split-r1`](https://github.com/zyc9512/sheng-windows/releases/tag/v1.0.3-zh-split-r1)：
   - `sheng-windows-installer-v1.0.3-zh.zip`，306,342,866 B（292.2 MiB），sha256 `84f629cf06bbcf1f9e83738ec5a478b026389d7fe9bfb95f8273c46f0dbf4dc5`
-  - `sheng-boot-flasher-v1.0.3-zh.zip`，230,679,860 B（220.0 MiB），sha256 `4cfde974886ca5a7087d864b061f75f471f475b7671cff29a55e42c82e592b88`
+  - `sheng-boot-flasher-v1.0.3-zh.zip`，230,680,971 B（220.0 MiB），sha256 `003b6a7d13a0d7541d2eeadacc48d943d592f8def5cb6f3893adce763a375b35`
 - v1.0.3 驱动：Adreno740 2.19.44.0、NanosicKeyboard 2.8.5.0、QcomAudio 2.4.28.0、QcomCamera 4.4.18.0；
   963 项 `SHA256SUMS` 逐项通过，签名仍为 `ZnCl2-Juenfy`（`630efacd…`）。
 - UEFI 2026-12-30：16 GB 官方 FD `306cce92…`、12 GB FD `095336cb…`；SGVR 由 128 MiB 改为 **64 MiB**。

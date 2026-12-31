@@ -1,2 +1,2 @@
-4cfde974886ca5a7087d864b061f75f471f475b7671cff29a55e42c82e592b88  sheng-boot-flasher-v1.0.3-zh.zip
+003b6a7d13a0d7541d2eeadacc48d943d592f8def5cb6f3893adce763a375b35  sheng-boot-flasher-v1.0.3-zh.zip
 84f629cf06bbcf1f9e83738ec5a478b026389d7fe9bfb95f8273c46f0dbf4dc5  sheng-windows-installer-v1.0.3-zh.zip

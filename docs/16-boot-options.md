@@ -9,8 +9,10 @@
 
 | 包 | 用途 | 大小 | sha256 |
 |---|---|---|---|
-| [sheng-boot-flasher-v1.0.3-zh.zip](https://github.com/zyc9512/sheng-windows/releases/download/v1.0.3-zh-split-r1/sheng-boot-flasher-v1.0.3-zh.zip) | **只换开机菜单**：官方 Sharky / kShimC，8/12/16 GB；kShimC-3OS 内嵌 v1.0.3 2026-12-30 UEFI 直启构建（64 MiB SGVR） | 220.0 MiB | `4cfde974886ca5a7087d864b061f75f471f475b7671cff29a55e42c82e592b88` |
+| [sheng-boot-flasher-v1.0.3-zh.zip](https://github.com/zyc9512/sheng-windows/releases/download/v1.0.3-zh-split-r1/sheng-boot-flasher-v1.0.3-zh.zip) | **只换开机菜单**：官方 Sharky / kShimC，8/12/16 GB；kShimC-3OS 内嵌 v1.0.3 2026-12-30 UEFI 直启构建（64 MiB SGVR） | 220.0 MiB | `003b6a7d13a0d7541d2eeadacc48d943d592f8def5cb6f3893adce763a375b35` |
 | [sheng-windows-installer-v1.0.3-zh.zip](https://github.com/zyc9512/sheng-windows/releases/download/v1.0.3-zh-split-r1/sheng-windows-installer-v1.0.3-zh.zip) | **只装/更新 Windows**：汉化入口 + v1.0.3 驱动/工具 + OEM 设备图 | 292.2 MiB | `84f629cf06bbcf1f9e83738ec5a478b026389d7fe9bfb95f8273c46f0dbf4dc5` |
+
+> **2027-01-01 引导包修订**：修复路径引号和 PowerShell 5.1 下的备份中断。旧包 `4cfde974…` 请重新下载。备份失败默认停止；仅在明确不支持 `fetch` 且已有独立备份时才可输入 `SKIP` 继续。
 
 安装器流程（引导方案在单双系统之后，内存只问一次）：
 
@@ -185,7 +187,7 @@ fastboot reboot
 | 默认启动 | Android（固定） | **上次启动的系统**（SDAM 记录；无记录回退 Android） |
 | 选择方式 | 音量键 + 电源键 | 同左（音量 +/- 选择，电源键确认） |
 
-- 刷入：`INSTALL.bat` 菜单选 **3**（kShimC-3OS 三系统·16GB）→ 确认 YES → 写 `boot_a`；或 `fastboot flash boot_a boot_kshimc_3os_16gb.img`。
+- 刷入：`INSTALL.bat` 菜单选 **3**（kShimC-3OS 三系统·16GB）→ 核对设备和镜像 → 确认 `YES` → 尝试备份 → 写 `boot_a`。不支持备份时见本页顶部说明。
 - 只写 `boot_a`，不动 GPT / `boot_b` / `unixnu` / Windows 分区。
 - 回滚：刷回 `payloads\<ram>\boot_kshimc_v1.7.4_<ram>.img` 或 `boot_sharky_dualboot_<ram>.img`。
 
