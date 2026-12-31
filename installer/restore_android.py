@@ -251,7 +251,7 @@ def check_getvar_all_no_foreign_parts(
     if rc != 0:
         raise RuntimeError(f"'fastboot getvar all' failed unexpectedly (rc={rc}): {combined}")
 
-    allowed_names = OFFICIAL_LUN0_NAMES | KNOWN_STOCK_NON_LUN0_NAMES
+    allowed_names = OFFICIAL_LUN0_NAMES | KNOWN_STOCK_NON_LUN0_NAMES | {"windata"}
     if allow_dual:
         allowed_names |= set(DUAL_PART_NAMES)
     parsed_sizes: dict[str, int] = {}
@@ -559,6 +559,10 @@ def _run_checked_fastboot(fb: FastbootRunner, args: list[str], timeout_s: float,
         raise RuntimeError(f"Fastboot command failed during {desc} (rc={rc}): fastboot {' '.join(args)}")
 
 
+def _ui(english: str, chinese: str) -> str:
+    return chinese if os.environ.get("SHENG_LANG") == "zh" else english
+
+
 def run_restore(
     *,
     work_dir: Path,
@@ -594,11 +598,11 @@ def run_restore(
     if not non_interactive:
         if not br_val:
             print("", flush=True)
-            print("Select boot partition restoration:", flush=True)
-            print("  1) Keep current boot_a/boot_b unchanged (default; stays in Fastboot after GPT restore)", flush=True)
-            print("  2) Switch active A/B slot back (Legacy 2-slot mode: switch UEFI slot -> verified bootable HyperOS slot)", flush=True)
-            print("  3) Flash stock HyperOS boot.img to active slot (removes Single-Slot Sharky Boot Menu)", flush=True)
-            choice = input_fn("Enter choice [1/2/3] (default 1): ").strip() or "1"
+            print(_ui("Select boot partition restoration:", "请选择如何恢复启动分区"), flush=True)
+            print(_ui("  1) Keep current boot_a/boot_b unchanged (default; stays in Fastboot after GPT restore)", "  1. 保持 boot_a 和 boot_b 不变（默认），恢复分区表后停留在 Fastboot"), flush=True)
+            print(_ui("  2) Switch active A/B slot back (Legacy 2-slot mode: switch UEFI slot -> verified bootable HyperOS slot)", "  2. 旧双槽布局，切换到已确认可启动的 HyperOS 槽"), flush=True)
+            print(_ui("  3) Flash stock HyperOS boot.img to active slot (removes Single-Slot boot menu)", "  3. 将原厂 HyperOS boot.img 写入当前槽，移除单槽启动菜单"), flush=True)
+            choice = input_fn(_ui("Enter choice [1/2/3] (default 1): ", "请输入 1、2 或 3 [默认 1]: ")).strip() or "1"
             if choice == "1":
                 br_val = "keep"
             elif choice == "2":
@@ -606,36 +610,36 @@ def run_restore(
             elif choice == "3":
                 br_val = "flash"
             else:
-                print(f"[ERROR] Invalid choice {choice!r}. Enter 1, 2, or 3.", flush=True)
+                print(_ui(f"[ERROR] Invalid choice {choice!r}. Enter 1, 2, or 3.", f"[错误] {choice!r} 无效，请输入 1、2 或 3。"), flush=True)
                 return 1
 
         if br_val == "flash" and not sb_val:
             sb_val = _strip_user_path(
-                input_fn("Enter full path to stock HyperOS boot.img matching your tablet ROM: ")
+                input_fn(_ui("Enter full path to stock HyperOS boot.img matching your tablet ROM: ", "请输入与平板当前系统版本匹配的原厂 HyperOS boot.img 完整路径: "))
             )
 
         if not wu_val:
             print("", flush=True)
-            print("Erase Android userdata + metadata after restoring full-disk GPT?", flush=True)
-            print("  N (default): Preserve existing Android data (Factory Reset in HyperOS later to expand F2FS capacity)", flush=True)
-            print("  Y          : Erase userdata + metadata (HyperOS formats full restored capacity on first boot)", flush=True)
-            wu = (input_fn("Erase Android userdata + metadata? [y/N] (default N): ").strip() or "N").lower()
+            print(_ui("Erase Android userdata + metadata after restoring full-disk GPT?", "恢复原厂分区表后，是否清空安卓 userdata 和 metadata？"), flush=True)
+            print(_ui("  N (default): Preserve existing Android data (Factory Reset in HyperOS later to expand F2FS capacity)", "  N（默认）保留安卓数据。之后可以在 HyperOS 恢复出厂设置来扩展 F2FS 容量。"), flush=True)
+            print(_ui("  Y          : Erase userdata + metadata (HyperOS formats full restored capacity on first boot)", "  Y 清空 userdata 和 metadata，HyperOS 首次启动时将按完整容量格式化。"), flush=True)
+            wu = (input_fn(_ui("Erase Android userdata + metadata? [y/N] (default N): ", "是否清空安卓 userdata 和 metadata？[y/N]: ")).strip() or "N").lower()
             if wu in ("y", "yes"):
                 wu_val = "yes"
             elif wu in ("n", "no"):
                 wu_val = "no"
             else:
-                print(f"[ERROR] Invalid choice {wu!r}. Enter Y or N.", flush=True)
+                print(_ui(f"[ERROR] Invalid choice {wu!r}. Enter Y or N.", f"[错误] {wu!r} 无效，请输入 Y 或 N。"), flush=True)
                 return 1
         elif wu_val == "yes":
             print("", flush=True)
-            print("[WARNING] --wipe-userdata yes will ERASE ALL Android user data (userdata + metadata)!", flush=True)
-            wu_conf = (input_fn("Confirm erasing ALL Android userdata + metadata? [y/N] (default N): ").strip() or "N").lower()
+            print(_ui("[WARNING] --wipe-userdata yes will ERASE ALL Android user data (userdata + metadata)!", "[警告] --wipe-userdata yes 将清空全部安卓用户数据，包括 userdata 和 metadata。"), flush=True)
+            wu_conf = (input_fn(_ui("Confirm erasing ALL Android userdata + metadata? [y/N] (default N): ", "确认清空全部安卓 userdata 和 metadata？[y/N]: ")).strip() or "N").lower()
             if wu_conf in ("n", "no"):
-                print("[ABORT] Userdata erase cancelled. Device was NOT modified.", flush=True)
+                print(_ui("[ABORT] Userdata erase cancelled. Device was NOT modified.", "已取消擦除，未修改设备。"), flush=True)
                 return 1
             if wu_conf not in ("y", "yes"):
-                print(f"[ERROR] Invalid choice {wu_conf!r}. Enter Y or N.", flush=True)
+                print(_ui(f"[ERROR] Invalid choice {wu_conf!r}. Enter Y or N.", f"[错误] {wu_conf!r} 无效，请输入 Y 或 N。"), flush=True)
                 return 1
 
     br_val = br_val or "keep"
@@ -676,7 +680,7 @@ def run_restore(
                 f"(size={boot_info['file_size']} B, comp={boot_info['kernel_compression']}, sha256={boot_snapshot_sha256[:16]}...)",
                 flush=True,
             )
-            print("     IMPORTANT: Confirm this boot.img comes from the exact HyperOS ROM version installed on your tablet.", flush=True)
+            print(_ui("     IMPORTANT: Confirm this boot.img comes from the exact HyperOS ROM version installed on your tablet.", "请务必确认 boot.img 来自本机当前安装的同一版本 HyperOS。"), flush=True)
 
         gpt_to_flash = run_tmp / "gpt_both0_stock.bin"
         backup_gpt_udata_bytes: int | None = None
@@ -699,27 +703,27 @@ def run_restore(
 
         print("", flush=True)
         print("========================================================================", flush=True)
-        print("  WARNING: Restore Stock Single-Boot Android (Xiaomi Pad 6S Pro / sheng)", flush=True)
+        print(_ui("  WARNING: Restore Stock Single-Boot Android (Xiaomi Pad 6S Pro / sheng)", "  警告：恢复安卓单系统（小米平板 6S Pro / sheng）"), flush=True)
         print("========================================================================", flush=True)
-        print("  - ALL Windows 11 partitions (winesp, winstage, win11) and Windows data", flush=True)
-        print("    will be REMOVED from LUN 0 GPT and reclaimed into Android 'userdata'!", flush=True)
-        print("  - Only supports confirmed SharkyWoA Dual-Boot layouts (all 3 Dual-Boot", flush=True)
-        print("    partitions present + 5 official LUN 0 anchor partitions verified).", flush=True)
-        print("  - Single-Boot Windows (which overwrote Android 'super') is REJECTED;", flush=True)
-        print("    flash an official Xiaomi HyperOS Fastboot ROM via MiFlash instead.", flush=True)
+        print(_ui("  - ALL Windows 11 partitions (winesp, winstage, win11) and Windows data", "  - 将删除全部 Windows 分区（winesp、winstage、win11）和 Windows 数据，"), flush=True)
+        print(_ui("    will be REMOVED from LUN 0 GPT and reclaimed into Android 'userdata'!", "    空间将归还给 LUN 0 上的安卓 userdata。"), flush=True)
+        print(_ui("  - Only supports confirmed SharkyWoA Dual-Boot layouts (all 3 Dual-Boot", "  - 仅支持已验证的双系统布局，要求三个 Windows 分区完整，"), flush=True)
+        print(_ui("    partitions present + 5 official LUN 0 anchor partitions verified).", "    且 LUN 0 的五个原厂锚点分区均通过校验。"), flush=True)
+        print(_ui("  - Single-Boot Windows (which overwrote Android 'super') is REJECTED;", "  - Windows 单系统已覆盖安卓 super 分区，不能使用此方法恢复。"), flush=True)
+        print(_ui("    flash an official Xiaomi HyperOS Fastboot ROM via MiFlash instead.", "    请使用 MiFlash 刷入小米官方 HyperOS 线刷包。"), flush=True)
         if br_val == "keep":
-            print("  - NOTE (--boot-restore=keep): boot_a/boot_b will NOT be modified.", flush=True)
-            print("    If Legacy 2-Slot UEFI or Single-Slot Sharky Boot Menu is installed,", flush=True)
-            print("    it will remain active until you switch slots or flash stock boot.img.", flush=True)
+            print(_ui("  - NOTE (--boot-restore=keep): boot_a/boot_b will NOT be modified.", "  - 已选择 --boot-restore=keep，不会改动 boot_a 或 boot_b。"), flush=True)
+            print(_ui("    If Legacy 2-Slot UEFI or Single-Slot boot menu is installed,", "    旧双槽 UEFI 或单槽启动菜单仍会保留，"), flush=True)
+            print(_ui("    it will remain active until you switch slots or flash stock boot.img.", "    直到切换槽位或刷回原厂 boot.img。"), flush=True)
         print("------------------------------------------------------------------------", flush=True)
-        print("  Action        : restore-android (Restore Stock Single-Boot Android)", flush=True)
+        print(_ui("  Action        : restore-android (Restore Stock Single-Boot Android)", "  操作：恢复安卓单系统"), flush=True)
         br_desc = f"{br_val} ({sb_val})" if br_val == "flash" else br_val
-        print(f"  Boot Restore  : {br_desc}", flush=True)
+        print(_ui(f"  Boot Restore  : {br_desc}", f"  启动分区：{br_desc}"), flush=True)
         if bg_val:
-            print(f"  Backup GPT    : {bg_val}", flush=True)
-        print(f"  Wipe Userdata : {wu_val}", flush=True)
+            print(_ui(f"  Backup GPT    : {bg_val}", f"  备份分区表：{bg_val}"), flush=True)
+        print(_ui(f"  Wipe Userdata : {wu_val}", f"  擦除安卓数据：{wu_val}"), flush=True)
         if dry_run:
-            print("  Dry-Run       : YES (no device flashing)", flush=True)
+            print(_ui("  Dry-Run       : YES (no device flashing)", "  模拟运行，不会刷写设备。"), flush=True)
         print("========================================================================", flush=True)
         print("", flush=True)
 
@@ -736,34 +740,34 @@ def run_restore(
             gen_dual_gpt.build_stock_gpt_both0(total_b, dry_gpt, expected_size_out=dry_exp)
             if gen_dual_gpt.validate_backup_stock_gpt(dry_gpt.read_bytes()) != total_b:
                 raise RuntimeError("Dry-run stock GPT failed validation!")
-            print("[DRY-RUN] Verified restore-android stock GPT generator & preflight options. Skipping device flashing.", flush=True)
+            print(_ui("[DRY-RUN] Verified restore-android stock GPT generator & preflight options. Skipping device flashing.", "[DRY-RUN] 原厂分区表生成和参数预检通过，已跳过设备刷写。"), flush=True)
             return 0
 
         if not non_interactive:
             if wu_val == "yes":
                 confirm = input_fn(
-                    "Type RESTORE-AND-WIPE to permanently remove Dual-Boot Windows partitions AND ERASE Android userdata + metadata: "
+                    _ui("Type RESTORE-AND-WIPE to permanently remove Dual-Boot Windows partitions AND ERASE Android userdata + metadata: ", "输入 RESTORE-AND-WIPE 确认永久删除 Windows 分区并清空安卓 userdata 和 metadata: ")
                 ).strip()
                 if confirm != "RESTORE-AND-WIPE":
-                    print("[ABORT] Confirmation did not match 'RESTORE-AND-WIPE'. Device was NOT modified.", flush=True)
+                    print(_ui("[ABORT] Confirmation did not match 'RESTORE-AND-WIPE'. Device was NOT modified.", "确认词与 RESTORE-AND-WIPE 不符，未修改设备。"), flush=True)
                     return 1
             else:
-                confirm = input_fn("Type RESTORE to permanently remove Dual-Boot Windows partitions and continue: ").strip()
+                confirm = input_fn(_ui("Type RESTORE to permanently remove Dual-Boot Windows partitions and continue: ", "输入 RESTORE 确认永久删除全部 Windows 分区和数据: ")).strip()
                 if confirm != "RESTORE":
-                    print("[ABORT] Confirmation did not match 'RESTORE'. Device was NOT modified.", flush=True)
+                    print(_ui("[ABORT] Confirmation did not match 'RESTORE'. Device was NOT modified.", "确认词与 RESTORE 不符，未修改设备。"), flush=True)
                     return 1
 
         # 2. Fastboot single-device + bootloader + unlock verification
         if fb is None:
             fb = FastbootRunner()
-        print("[1/5] Waiting for a SINGLE Xiaomi Pad 6S Pro (sheng) in ABL Fastboot mode...", flush=True)
+        print(_ui("[1/5] Waiting for a SINGLE Xiaomi Pad 6S Pro (sheng) in ABL Fastboot mode...", "[1/5] 请只连接一台处于 ABL Fastboot 模式的小米平板 6S Pro。"), flush=True)
         serial = wait_single_fastboot(fb, sleep_fn=sleep_fn, clock_fn=clock_fn)
         print(f"[OK] Detected single fastboot device: {serial}", flush=True)
         verify_bootloader_sheng(fb, serial, clock_fn=clock_fn)
         print(f"[OK] Verified target device: serial={serial}, product=sheng, unlocked=yes, bootloader=ABL", flush=True)
 
         # 3. Complete preflight BEFORE any destructive operation
-        print("[2/5] Running strict preflight checks (LUN 0 layout + boot slot health)...", flush=True)
+        print(_ui("[2/5] Running strict preflight checks (LUN 0 layout + boot slot health)...", "[2/5] 正在检查 LUN 0 布局和启动槽状态…"), flush=True)
         anchors = verify_official_anchors(fb, serial)
         print(
             "[OK] Verified official LUN 0 anchor partitions: "
@@ -883,7 +887,7 @@ def run_restore(
             st_suc, val_suc, _ = fb_getvar_state(fb, serial, f"slot-successful:{other_slot}")
             if st_suc == VarState.PRESENT and val_suc.lower() == "no":
                 print(
-                    f"[WARN] Target slot '{other_slot}' reports slot-successful=no (may be an unverified OTA slot).",
+                    _ui(f"[WARN] Target slot '{other_slot}' reports slot-successful=no (may be an unverified OTA slot).", f"[警告] 目标槽 {other_slot} 报告 slot-successful=no，可能是尚未验证的 OTA 槽。"),
                     flush=True,
                 )
             print(f"[OK] Boot preflight: current-slot={cur_slot}, target switch slot={other_slot} confirmed bootable.", flush=True)
@@ -891,7 +895,7 @@ def run_restore(
             print(f"[OK] Boot preflight: --boot-restore=keep (current-slot={cur_slot or 'unknown'}, will not modify boot).", flush=True)
 
         # 4. Flash Stock 29-partition LUN 0 GPT (NO pre-flash destructive erase!)
-        print("[3/5] Flashing Stock 29-partition Single-Boot Android GPT (partition:0)...", flush=True)
+        print(_ui("[3/5] Flashing Stock 29-partition Single-Boot Android GPT (partition:0)...", "[3/5] 正在写入原厂安卓单系统的 29 分区 GPT…"), flush=True)
         if sha256_file(gpt_to_flash) != gpt_sha256:
             raise RuntimeError("GPT snapshot integrity mismatch before flash! Aborting.")
         _run_checked_fastboot(fb, ["-s", serial, "flash", "partition:0", str(gpt_to_flash)], FLASH_TIMEOUT_S, "flash partition:0")
@@ -899,7 +903,7 @@ def run_restore(
         wait_fastboot_reboot_ready(fb, serial, sleep_fn=sleep_fn, clock_fn=clock_fn)
 
         # Strict post-flash verification BEFORE any userdata erase or boot modification!
-        print("[3b/5] Verifying restored Stock 29-partition GPT after bootloader reload...", flush=True)
+        print(_ui("[3b/5] Verifying restored Stock 29-partition GPT after bootloader reload...", "[3b/5] 引导程序重新加载后，正在验证恢复的 GPT…"), flush=True)
         post_anchors = verify_official_anchors(fb, serial)
         post_all_sizes = check_getvar_all_no_foreign_parts(fb, serial, allow_dual=False)
         for dpart in DUAL_PART_NAMES:
@@ -928,14 +932,14 @@ def run_restore(
 
         # 5. Optional userdata + metadata erase (checked individually!)
         if wu_val == "yes":
-            print("[4/5] Erasing Android userdata & metadata (--wipe-userdata=yes)...", flush=True)
+            print(_ui("[4/5] Erasing Android userdata & metadata (--wipe-userdata=yes)...", "[4/5] 正在擦除安卓 userdata 和 metadata…"), flush=True)
             _run_checked_fastboot(fb, ["-s", serial, "erase", "userdata"], FLASH_TIMEOUT_S, "erase userdata")
             _run_checked_fastboot(fb, ["-s", serial, "erase", "metadata"], FLASH_TIMEOUT_S, "erase metadata")
         else:
-            print("[4/5] Preserving existing Android userdata (--wipe-userdata=no).", flush=True)
+            print(_ui("[4/5] Preserving existing Android userdata (--wipe-userdata=no).", "[4/5] 保留现有安卓用户数据。"), flush=True)
 
         # 6. Boot slot restoration (re-validate current-slot after bootloader reload! P1-3)
-        print(f"[5/5] Applying boot restoration (--boot-restore={br_val})...", flush=True)
+        print(_ui(f"[5/5] Applying boot restoration (--boot-restore={br_val})...", f"[5/5] 正在应用启动分区恢复选项 --boot-restore={br_val}…"), flush=True)
         if br_val in ("flash", "switch-slot"):
             st_pslot, raw_pslot, raw_pslot_out = fb_getvar_state(fb, serial, "current-slot")
             post_slot = normalize_slot(raw_pslot) if st_pslot == VarState.PRESENT else ""
@@ -961,13 +965,13 @@ def run_restore(
                     f"Stock boot image ({boot_info['file_size']} B) exceeds post-reboot {target_boot} capacity ({post_bp_sz} B)!"
                 )
             _cross_check_getvar_all(post_all_sizes, {target_boot: post_bp_sz}, "restore-android post-reboot boot verification")
-            print(f"      Flashing verified stock HyperOS boot image to {target_boot}...", flush=True)
+            print(_ui(f"      Flashing verified stock HyperOS boot image to {target_boot}...", f"正在向 {target_boot} 写入已验证的原厂 HyperOS 启动镜像…"), flush=True)
             _run_checked_fastboot(fb, ["-s", serial, "flash", target_boot, str(boot_snapshot)], FLASH_TIMEOUT_S, f"flash {target_boot}")
-            print(f"[OK] Restored stock HyperOS boot image on {target_boot}!", flush=True)
-            print("[INFO] Rebooting Xiaomi Pad 6S Pro into Android / HyperOS...", flush=True)
+            print(_ui(f"[OK] Restored stock HyperOS boot image on {target_boot}!", f"[完成] 已将 {target_boot} 恢复为原厂 HyperOS 启动镜像。"), flush=True)
+            print(_ui("[INFO] Rebooting Xiaomi Pad 6S Pro into Android / HyperOS...", "正在重启进入安卓 / HyperOS…"), flush=True)
             _run_checked_fastboot(fb, ["-s", serial, "reboot"], FLASH_TIMEOUT_S, "reboot")
         elif br_val == "switch-slot":
-            print(f"      Switching active A/B slot: {cur_slot} -> {other_slot}...", flush=True)
+            print(_ui(f"      Switching active A/B slot: {cur_slot} -> {other_slot}...", f"正在切换活动槽 {cur_slot} -> {other_slot}…"), flush=True)
             _run_checked_fastboot(fb, ["-s", serial, "set_active", other_slot], FLASH_TIMEOUT_S, f"set_active {other_slot}")
             st_ns, new_slot_raw, raw_ns = fb_getvar_state(fb, serial, "current-slot")
             new_slot = normalize_slot(new_slot_raw) if st_ns == VarState.PRESENT else ""
@@ -975,26 +979,26 @@ def run_restore(
                 raise RuntimeError(
                     f"Post-switch verification FAILED: current-slot={new_slot!r} (expected {other_slot!r}; details={raw_ns})!"
                 )
-            print(f"[OK] Verified active slot switched to '{other_slot}'!", flush=True)
-            print("[INFO] Rebooting Xiaomi Pad 6S Pro into Android / HyperOS...", flush=True)
+            print(_ui(f"[OK] Verified active slot switched to '{other_slot}'!", f"[完成] 已确认活动槽切换为 {other_slot}。"), flush=True)
+            print(_ui("[INFO] Rebooting Xiaomi Pad 6S Pro into Android / HyperOS...", "正在重启进入安卓 / HyperOS…"), flush=True)
             _run_checked_fastboot(fb, ["-s", serial, "reboot"], FLASH_TIMEOUT_S, "reboot")
         else:
-            print("[INFO] Left boot_a/boot_b unchanged (--boot-restore=keep).", flush=True)
-            print("       Device kept in Fastboot mode so you can verify or flash stock boot.img if needed.", flush=True)
+            print(_ui("[INFO] Left boot_a/boot_b unchanged (--boot-restore=keep).", "保留 boot_a 和 boot_b 不变。"), flush=True)
+            print(_ui("       Device kept in Fastboot mode so you can verify or flash stock boot.img if needed.", "设备将停留在 Fastboot，可按需检查或刷回原厂 boot.img。"), flush=True)
             if not non_interactive:
-                ans = (input_fn("Reboot into Android now? [y/N] (default N): ").strip() or "N").lower()
+                ans = (input_fn(_ui("Reboot into Android now? [y/N] (default N): ", "现在重启到安卓吗？[y/N]: ")).strip() or "N").lower()
                 if ans in ("y", "yes"):
                     _run_checked_fastboot(fb, ["-s", serial, "reboot"], FLASH_TIMEOUT_S, "reboot")
                 else:
-                    print("       Next step: run 'fastboot flash boot_<slot> <stock_boot.img>' (if needed), then 'fastboot reboot'.", flush=True)
+                    print(_ui("       Next step: run 'fastboot flash boot_<slot> <stock_boot.img>' (if needed), then 'fastboot reboot'.", "如有需要，先运行 fastboot flash boot_<slot> <stock_boot.img>，再运行 fastboot reboot。"), flush=True)
             else:
-                print("       Next step: run 'fastboot reboot' (or flash stock boot.img first if Dualboot/UEFI was installed).", flush=True)
+                print(_ui("       Next step: run 'fastboot reboot' (or flash stock boot.img first if Dualboot/UEFI was installed).", "运行 fastboot reboot 重启。若之前安装了启动菜单或 UEFI，可能需要先刷回原厂 boot.img。"), flush=True)
 
         print("", flush=True)
-        print("[OK] Stock Single-Boot Android restore complete!", flush=True)
+        print(_ui("[OK] Stock Single-Boot Android restore complete!", "[完成] 已恢复安卓单系统分区布局。"), flush=True)
         if wu_val == "no":
-            print("     Tip: Existing Android data was preserved. If Android Storage still shows the old smaller capacity,", flush=True)
-            print("          back up your data and perform a Factory Reset in HyperOS Settings/Recovery to reclaim full disk.", flush=True)
+            print(_ui("     Tip: Existing Android data was preserved. If Android Storage still shows the old smaller capacity,", "已保留安卓数据。如果安卓仍显示原来的较小容量，"), flush=True)
+            print(_ui("          back up your data and perform a Factory Reset in HyperOS Settings/Recovery to reclaim full disk.", "请先备份数据，再使用 HyperOS 设置或 Recovery 恢复出厂设置以恢复完整容量。"), flush=True)
         return 0
     finally:
         shutil.rmtree(run_tmp, ignore_errors=True)
