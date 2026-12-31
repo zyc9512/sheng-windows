@@ -1,5 +1,22 @@
 # Changelog
 
+## 2026-12-31 · 同步 v1.0.3（64 MiB SGVR 直启构建）并发布双包
+
+- 新增 Release [`v1.0.3-zh-split`](https://github.com/zyc9512/sheng-windows/releases/tag/v1.0.3-zh-split)：
+  - `sheng-windows-installer-v1.0.3-zh.zip`，379,842,147 B（362.3 MiB），sha256 `d5754192cc95d381cef3a261521912cf0e51586fa796056ab8ea931335ff22e2`
+  - `sheng-boot-flasher-v1.0.3-zh.zip`，226,867,093 B（216.4 MiB），sha256 `c7c5fc41f404949dcca47601ae2ecbc822e7b552b8d3c55f42281d6b9686c516`
+- v1.0.3 驱动：Adreno740 2.19.44.0、NanosicKeyboard 2.8.5.0、QcomAudio 2.4.28.0、QcomCamera 4.4.18.0；
+  963 项 `SHA256SUMS` 逐项通过，签名仍为 `ZnCl2-Juenfy`（`630efacd…`）。
+- UEFI 2026-12-30：16 GB 官方 FD `306cce92…`、12 GB FD `095336cb…`；SGVR 由 128 MiB 改为 **64 MiB**。
+- kShimC-3OS 只改了新版 BdsDxe 的启动项选择（按完整路径直启 Windows），
+  内嵌 FD 为 `f78c162a…`，镜像 `kshimc-sheng-16gb-v103-direct64.img`
+  （131,080,192 B，`8d483b05…`）；选 Windows 直达桌面，无第二层菜单，实测 SGVR 64 MiB（基址 `0xA40000000`）。
+  细节见 `docs/21-v103-direct64.md`。
+- 安装器同步：`installer-pack/` 换 v1.0.3 基线，重新叠加自定义 GPT 兼容与 OEM 设备图块；
+  `install.bat`/`generate_payload.py` 用 v1.0.3 上游原版，中文入口由根目录 `INSTALL-WINDOWS.bat` 提供。
+- WinPE 离线注入实机验证：仅注入上述四项驱动，DISM `rc=0`，登录后绑定完成，活跃版本全部核对一致（见 docs/19、21）。
+- 旧 Release `v2.1.4.2-zh-split` 保留不改，供回退。引导包内其余 8/12 GB 镜像未更新。
+
 ## 2026-12-29 · kShimC-3OS 合并 2026-12-28 UEFI；引导刷写包重传
 
 - 桌面包 `SharkyWoA-sheng`（963 项校验通过）的 16 GB UEFI 已合并进 kShimC-3OS：

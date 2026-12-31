@@ -4,7 +4,7 @@
 **Windows 11 ARM64 26H2** 的完整实践仓库：一键安装、开机方案选择、驱动/UEFI 升级、故障排查。
 
 上游工程：[`SharkyWoA/SharkyWoA-sheng`](https://github.com/SharkyWoA/SharkyWoA-sheng)（UEFI / 驱动 / 一键安装器，AGPL-3.0）
-当前对齐基线：**v2.1.4.2（驱动/安装器）+ 2026-12-28 UEFI（kShimC-3OS）**
+当前对齐基线：**v1.0.3（驱动/安装器）+ 2026-12-30 UEFI（kShimC-3OS，64 MiB SGVR）**
 
 > ⚠️ 会改写 GPT、`boot_a`、`userdata`，**数据不可恢复**，先备份。
 > 仅供学习交流，风险自负；请勿转载上游文件到国内网盘/酷安。
@@ -82,26 +82,26 @@ tools/                   GPU 视频处理器测试工具
 | 用 kShimC 自定义菜单 | [12 kShimC](docs/12-kshimc-menu.md) |
 | A/B 切槽 / 回退 | [05 引导链](docs/05-boot-chain.md) |
 | **一键切换开机方案（A/B/C）** | `scripts/switch-boot-mode.bat`（见 [16](docs/16-boot-options.md) §6） |
-| **只换开机菜单**（官方 Sharky / kShimC：初版 Android+Windows 双系统 8/12/16GB，kShimC 三系统扩展 Android+macOS+Windows 16GB） | [https://github.com/zyc9512/sheng-windows/releases/tag/v2.1.4.2-zh-split](https://github.com/zyc9512/sheng-windows/releases/tag/v2.1.4.2-zh-split) → `sheng-boot-flasher-v2.1.4.2-zh.zip` |
-| **装/更新 Windows**（汉化安装器，含 Python/fastboot） | [https://github.com/zyc9512/sheng-windows/releases/tag/v2.1.4.2-zh-split](https://github.com/zyc9512/sheng-windows/releases/tag/v2.1.4.2-zh-split) → `sheng-windows-installer-v2.1.4.2-zh.zip` |
+| **只换开机菜单**（官方 Sharky / kShimC：初版 Android+Windows 双系统 8/12/16GB，kShimC 三系统扩展 Android+macOS+Windows 16GB） | [https://github.com/zyc9512/sheng-windows/releases/tag/v1.0.3-zh-split](https://github.com/zyc9512/sheng-windows/releases/tag/v1.0.3-zh-split) → `sheng-boot-flasher-v1.0.3-zh.zip` |
+| **装/更新 Windows**（汉化安装器，含 Python/fastboot） | [https://github.com/zyc9512/sheng-windows/releases/tag/v1.0.3-zh-split](https://github.com/zyc9512/sheng-windows/releases/tag/v1.0.3-zh-split) → `sheng-windows-installer-v1.0.3-zh.zip` |
 | 指纹（Windows Hello） | [15 指纹](docs/15-fingerprint.md) |
 | 只装指纹驱动（不影响其他） | [15 · 独立安装包](docs/15-fingerprint.md) |
 | 出问题（蓝屏/Device Error/回滚） | [07 排障](docs/07-troubleshooting.md) |
 
 ---
 
-## 🧭 UEFI 版本对齐（2026-12-28 桌面包）
+## 🧭 UEFI 版本对齐（v1.0.3 / 2026-12-30）
 
 | 文件 | sha256 |
 |---|---|
-| `UEFI-sheng-12gb.img` | `668077befa69723791ba6d61a5f4848b38c065a586959cb80edf258ca07eb885` |
-| `SILICIUM_UEFI_12GB.fd` | `f08e38427aa8e6fb529e4c422c3489625d1a2ac347383fc0b1be6f8f4cb04371` |
-| `UEFI-sheng-16gb.img`（官方） | `eab664bccbd3bc0e1d9efa80c88860eac49207d56e19746a35422f35c27bd55c` |
-| `SILICIUM_UEFI_16GB.fd`（官方） | `60f76d40ddc43d87a6638b2b19c4a48b1560b3c4452a77fd8efb167d2e4bee0c` |
+| `UEFI-sheng-12gb.img` | `b5b7ad471604847f030ba1ba7818f27a03fa71882fd9475d337500c54b5d382a` |
+| `SILICIUM_UEFI_12GB.fd` | `095336cb790ddbaa91314e4e1c11a101f5642136b2042139c380fa2e1b2ffce4` |
+| `UEFI-sheng-16gb.img`（官方） | `4138b4e4606a7aaf150777054cf2f0bb515e73e1d64f04e34a859fa3b3a6ca95` |
+| `SILICIUM_UEFI_16GB.fd`（官方） | `306cce921235a804ca1433c5b5515793e7f8a38ef0619d993c8c2c0a1bb2bed8` |
 | `BootShim.Dualboot.bin` | `bdce7741283ea1cd50be2fd7390ef49fcac28014d26d3af1e34fae50146e04bd` |
 | `fpcsheng.elf`（指纹固件） | `4ea53ef678132a0114b6c1d276b8d526fff4ba0d9f7bb798505477984b70d88b` |
 
-> kShimC-3OS 的 Windows 载荷已内嵌本版 16 GB UEFI，并保留“选择 Windows 后直接进系统”的 BdsDxe 补丁；构建/校验记录见 [20](docs/20-uefi-kshimc3os-merge.md)。
+> kShimC-3OS 的 Windows 载荷已内嵌本版 16 GB UEFI 的直启构建（`direct103-64.fd`，sha256 `f78c162a…`），已去掉第二层菜单并保留 64 MiB SGVR；构建/校验记录见 [20](docs/20-uefi-kshimc3os-merge.md) 与 [21](docs/21-v103-direct64.md)。
 
 ---
 

@@ -6,6 +6,7 @@
 
 - 上游桌面包目录：`D:\Users\Admin\Desktop\SharkyWoA-sheng`
 - 包内 `dist/SHA256SUMS.txt` 的 963 项 SHA-256 全部通过。
+- 本文档记录 2026-12-28 版合并过程；**当前 16 GB 引导已更新为 v1.0.3 直启构建**，见 [21](21-v103-direct64.md)。
 - 三套新版 UEFI：
 
 | 文件 | sha256 |

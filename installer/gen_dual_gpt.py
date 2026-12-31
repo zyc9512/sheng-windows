@@ -110,7 +110,7 @@ OFFICIAL_ANCHOR_SIZES: dict[str, int] = {
     if name in ("switch", "devinfo", "metadata", "rescue", "super")
 }
 VALID_WINESP_BYTES = frozenset((256 * 1024 * 1024, 300 * 1024 * 1024))
-VALID_WINSTAGE_BYTES = frozenset((9 * 1024 * 1024 * 1024, 10 * 1024 * 1024 * 1024))
+VALID_WINSTAGE_BYTES = 9 * 1024 * 1024 * 1024
 USERDATA_ALIGN_BYTES = 256 * LBS                           # 1 MiB (matches gen_dual_gpt.py new_u_last alignment)
 MIN_DUAL_USERDATA_BYTES = 16 * 1024 * 1024 * 1024          # 16 GiB (matches min_and in build_gpt_both0)
 MIN_DUAL_WIN11_BYTES = 32 * 1024 * 1024 * 1024             # 32 GiB (matches min --win-gb=32)
@@ -255,7 +255,7 @@ def compute_stock_userdata_bytes(
             f"Unrecognized winesp size ({winesp_bytes:#x} B; expected official SharkyWoA 256 MiB or 300 MiB). "
             "Refusing to guess disk geometry on a custom partition layout!"
         )
-    if winstage_bytes not in VALID_WINSTAGE_BYTES:
+    if winstage_bytes != VALID_WINSTAGE_BYTES:
         raise ValueError(
             f"Unrecognized winstage size ({winstage_bytes:#x} B; expected official SharkyWoA 9 GiB / 0x240000000). "
             "Refusing to guess disk geometry on a custom partition layout!"
@@ -266,7 +266,7 @@ def compute_stock_userdata_bytes(
         )
     if (userdata_bytes % LBS) != 0:
         raise ValueError(f"Invalid shrunk userdata size ({userdata_bytes:#x} B): not 4K-aligned")
-    if False and ((USERDATA_FIRST_LBA + (userdata_bytes // LBS)) % 256) != 0:  # retail ABL 0x2F3900 start relaxed
+    if ((USERDATA_FIRST_LBA + (userdata_bytes // LBS)) % 256) != 0:
         raise ValueError(
             f"Unaligned dual-boot userdata end LBA (userdata={userdata_bytes:#x} B; SharkyWoA gen_dual_gpt.py always "
             "aligns winesp start LBA = USERDATA_FIRST_LBA + userdata_sectors to 256 sectors / 1 MiB). "

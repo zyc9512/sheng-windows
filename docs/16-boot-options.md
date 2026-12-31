@@ -5,12 +5,12 @@
 
 ---
 
-## 0. 一键包（v2.1.4.2，已拆分为两个）
+## 0. 一键包（v1.0.3，已拆分为两个）
 
 | 包 | 用途 | 大小 | sha256 |
 |---|---|---|---|
-| [sheng-boot-flasher-v2.1.4.2-zh.zip](https://github.com/zyc9512/sheng-windows/releases/tag/v2.1.4.2-zh-split/download/v2.1.4.2-zh-split/sheng-boot-flasher-v2.1.4.2-zh.zip) | **只换开机菜单**：官方 Sharky / kShimC，8/12/16 GB；kShimC-3OS 内嵌 2026-12-28 UEFI | 216.4 MiB | `53f4cdc2c3978f0e07ad7f3dd8d3a380be7556200b8ced0422f19d2a46b17b0f` |
-| [sheng-windows-installer-v2.1.4.2-zh.zip](https://github.com/zyc9512/sheng-windows/releases/tag/v2.1.4.2-zh-split/download/v2.1.4.2-zh-split/sheng-windows-installer-v2.1.4.2-zh.zip) | **只装/更新 Windows**：汉化安装器 + 指纹(上游 1.0.50.5) + QcomBt 2.1.10.0 + OEM 设备图 | 276.0 MiB | `6ae6b847d5533cc5770ca003ff9646495becfaea56b00b1fe49a0dd3d1a12248` |
+| [sheng-boot-flasher-v1.0.3-zh.zip](https://github.com/zyc9512/sheng-windows/releases/tag/v1.0.3-zh-split/download/v1.0.3-zh-split/sheng-boot-flasher-v1.0.3-zh.zip) | **只换开机菜单**：官方 Sharky / kShimC，8/12/16 GB；kShimC-3OS 内嵌 v1.0.3 2026-12-30 UEFI 直启构建（64 MiB SGVR） | 216.4 MiB | `c7c5fc41f404949dcca47601ae2ecbc822e7b552b8d3c55f42281d6b9686c516` |
+| [sheng-windows-installer-v1.0.3-zh.zip](https://github.com/zyc9512/sheng-windows/releases/tag/v1.0.3-zh-split/download/v1.0.3-zh-split/sheng-windows-installer-v1.0.3-zh.zip) | **只装/更新 Windows**：汉化入口 + v1.0.3 驱动/工具 + OEM 设备图 | 362.3 MiB | `d5754192cc95d381cef3a261521912cf0e51586fa796056ab8ea931335ff22e2` |
 
 安装器流程（引导方案在单双系统之后，内存只问一次）：
 
@@ -26,7 +26,7 @@
 - **指纹**：上游已修复（1.0.50.5，Engine 9,160 B 为有效 ARM64 PE），本包直接使用上游 `FpcFingerprint/`，不再用 1.0.46.0 覆盖
 - **QcomBt7850 2.1.10.0**：合并自 `zyc9512/SharkyWoA-sheng` 的 `bt-v2.1.10.0`（CPU 占用修复）
 - 自定义 GPT 兼容补丁（`windata`、winstage 10 GiB、userdata `0x2F3900`）与 OEM 注入保留
-- UEFI：2026-12-28 桌面包为 `1610e2d9…` / `668077be…` / `eab664bc…`（启动镜像）及 `98c57072…` / `f08e3842…` / `60f76d40…`（FD）；kShimC-3OS 已内嵌 16 GB 新版 UEFI，见 [20](20-uefi-kshimc3os-merge.md)
+- UEFI：v1.0.3 为 `bdd677db…` / `b5b7ad47…` / `4138b4e4…`（启动镜像）及 `a7377408…` / `095336cb…` / `306cce92…`（FD）；kShimC-3OS 已内嵌 16 GB 直启构建（64 MiB SGVR），见 [21](21-v103-direct64.md)
 
 ---
 
@@ -180,9 +180,9 @@ fastboot reboot
 |---|---|---|
 | 菜单项 | Android / Windows | Android / macOS / Windows（图形 Atlas 菜单，8 s 倒计时） |
 | 容量 | 8 / 12 / 16 GB | 仅 16 GB |
-| 镜像 | `payloads\<ram>\boot_kshimc_v1.7.4_<ram>.img`（55,582,720 B） | `payloads\16gb\boot_kshimc_3os_16gb.img`（131,080,192 B，sha256 `e59c66c7…c5070a`） |
+| 镜像 | `payloads\<ram>\boot_kshimc_v1.7.4_<ram>.img`（55,582,720 B） | `payloads\16gb\boot_kshimc_3os_16gb.img`（131,080,192 B，sha256 `8d483b05…bf95d990`） |
 | macOS 项 | 无 | UniXNU `sheng-uefi`（内嵌 `UNXNFAT1` payload；需设备已有 `unixnu` 分区与 macOS 根镜像） |
-| Windows 项 | Windows-only UEFI 载荷 | 2026-12-28 16 GB UEFI（`60f76d40…`）+ Windows 直启 BdsDxe；菜单显示 **Windows** + Windows 图标（不再显示 Linux） |
+| Windows 项 | Windows-only UEFI 载荷 | v1.0.3 16 GB UEFI（官方 `306cce92…`）改直启后构建 `f78c162a…`，64 MiB SGVR；菜单显示 **Windows** + Windows 图标（不再显示 Linux），选 Windows 直达系统 |
 | 默认启动 | Android（固定） | **上次启动的系统**（SDAM 记录；无记录回退 Android） |
 | 选择方式 | 音量键 + 电源键 | 同左（音量 +/- 选择，电源键确认） |
 
@@ -232,15 +232,15 @@ fastboot --set-active=b
 
 ---
 
-## 7. 当前设备状态（2026-12-29）
+## 7. 当前设备状态（2026-12-31）
 
 | 项 | 值 |
 |---|---|
 | 生效方案 | **C. kShimC-3OS 三系统扩展** |
-| `boot_a` | kShimC-3OS（2026-12-28 16 GB UEFI + Windows 直启 BdsDxe） |
-| UEFI sha256 | `60f76d40ddc43d87a6638b2b19c4a48b1560b3c4452a77fd8efb167d2e4bee0c` |
+| `boot_a` | kShimC-3OS（v1.0.3 16 GB UEFI 直启构建，64 MiB SGVR，无第二层菜单） |
+| UEFI sha256 | `306cce921235a804ca1433c5b5515793e7f8a38ef0619d993c8c2c0a1bb2bed8`（官方 FD）；内嵌直启 FD `f78c162a292b3f6d131a04c5af61a3e20743ae19c75b5b0abd2adb4b6388fd6b` |
 | 分区 | userdata 583.12 GiB / windata 250 GiB / winesp 300 MiB / winstage 10 GiB / win11 128 GiB |
-| 驱动 | 2026-12-28 桌面包（Adreno740 2.19.43.0 / NovatekTouch 2.4.16.0 / NanosicKeyboard 2.8.4.0 / FPC1553 1.0.50.6） |
+| 驱动 | v1.0.3 桌面包（Adreno740 2.19.44.0 / NovatekTouch 2.4.16.0 / NanosicKeyboard 2.8.5.0 / QcomAudio 2.4.28.0 / QcomCamera 4.4.18.0 / FPC1553 1.0.50.6） |
 
 ---
 

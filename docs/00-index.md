@@ -4,7 +4,7 @@
 运行 **Windows 11 ARM64 26H2** 的完整流程、脚本与踩坑。
 
 - 上游工程：[`SharkyWoA/SharkyWoA-sheng`](https://github.com/SharkyWoA/SharkyWoA-sheng)（UEFI / 驱动 / 一键安装器，AGPL-3.0）
-- 当前对齐基线：**v2.1.4.2（驱动/安装器）+ 2026-12-28 UEFI（kShimC-3OS）**
+- 当前对齐基线：**v1.0.3（驱动/安装器）+ 2026-12-30 UEFI（kShimC-3OS，64 MiB SGVR）**
 - 本仓库补充：无 Linux/macOS 主机实操、16 GB 内存映射历史方案、三种开机方案对比、指纹驱动、故障排查
 
 ---
@@ -64,22 +64,23 @@ C. 引导方案
 | 18 | [known-issues](18-known-issues.md) | 已知问题（v1.9.0 暂缓：指纹 DLL 损坏 / Settings 配图缺失） | 📝 |
 | 19 | [winpe-offline-driver-sync](19-winpe-offline-driver-sync.md) | 上游驱动同步：WinPE 离线注入（kShimC 三系统版） | 📝 方案 |
 | 20 | [uefi-kshimc3os-merge](20-uefi-kshimc3os-merge.md) | kShimC-3OS 合并 2026-12-28 版 UEFI | ✅ 实机验证 |
+| 21 | [v103-direct64](21-v103-direct64.md) | v1.0.3 驱动 + 2026-12-30 UEFI 直启构建（64 MiB SGVR） | ✅ 实机验证 |
 
 ---
 
-## 4. UEFI 版本对齐（2026-12-28 桌面包）
+## 4. UEFI 版本对齐（v1.0.3 / 2026-12-30）
 
 | 文件 | sha256 |
 |---|---|
-| `UEFI-sheng-12gb.img` | `668077befa69723791ba6d61a5f4848b38c065a586959cb80edf258ca07eb885` |
-| `SILICIUM_UEFI_12GB.fd` | `f08e38427aa8e6fb529e4c422c3489625d1a2ac347383fc0b1be6f8f4cb04371` |
-| `UEFI-sheng-16gb.img`（官方） | `eab664bccbd3bc0e1d9efa80c88860eac49207d56e19746a35422f35c27bd55c` |
-| `SILICIUM_UEFI_16GB.fd`（官方） | `60f76d40ddc43d87a6638b2b19c4a48b1560b3c4452a77fd8efb167d2e4bee0c` |
+| `UEFI-sheng-12gb.img` | `b5b7ad471604847f030ba1ba7818f27a03fa71882fd9475d337500c54b5d382a` |
+| `SILICIUM_UEFI_12GB.fd` | `095336cb790ddbaa91314e4e1c11a101f5642136b2042139c380fa2e1b2ffce4` |
+| `UEFI-sheng-16gb.img`（官方） | `4138b4e4606a7aaf150777054cf2f0bb515e73e1d64f04e34a859fa3b3a6ca95` |
+| `SILICIUM_UEFI_16GB.fd`（官方） | `306cce921235a804ca1433c5b5515793e7f8a38ef0619d993c8c2c0a1bb2bed8` |
 | `BootShim.Dualboot.bin` | `bdce7741283ea1cd50be2fd7390ef49fcac28014d26d3af1e34fae50146e04bd` |
 | `fpcsheng.elf`（指纹固件） | `4ea53ef678132a0114b6c1d276b8d526fff4ba0d9f7bb798505477984b70d88b` |
 
 > 16 GB 机型自 v1.7.4 起由官方直接提供 FD，无需再手工合并静态表（旧方案见 [06](06-16gb-uefi.md)）。
-> kShimC-3OS 已内嵌本版 16 GB UEFI，见 [20](20-uefi-kshimc3os-merge.md)。
+> kShimC-3OS 已内嵌本版 16 GB UEFI 的直启构建（64 MiB SGVR，无第二层菜单），见 [21](21-v103-direct64.md)。
 
 ---
 

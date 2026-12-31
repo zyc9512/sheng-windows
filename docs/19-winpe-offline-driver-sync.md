@@ -133,9 +133,10 @@ fastboot boot "…\SharkyWoA-sheng\dist\UEFI-sheng-16gb.img"   # 临时 UEFI，�
 - 本机 Windows 由 `v2.1.4.2-zh-split` 安装包安装；该包 `dist/` 与上游 v2.1.4.2 一致（仅 QcomBt7850 为本仓库的 2.1.10.0）→ **已处于 v2.1.4.2 驱动基线，无需再注入**。
 - 本文流程用于 **v2.1.4.2 之后** 的上游更新。
 
-## 6. 状态
+## 6. 状态（2026-12-31 更新）
 
 - [x] 上游 v2.1.4.2 包下载 & sha256 校验
 - [x] 与本地 zh 包逐文件比对（964 文件，3 差异：QcomBt7850）
 - [x] WinPE 离线注入脚本确认（`WinShengPeDrivers.cmd` 步骤）
-- [ ] 首次实机 WinPE 注入验证（待执行；需要时按 §4.3 走一遍）
+- [x] 首次实机 WinPE 注入验证（2026-12-28，对齐 2026-12-28 桌面包）
+- [x] v1.0.3 实机验证（2026-12-31）：WinPE 仅注入 Adreno740 2.19.44.0、NanosicKeyboard 2.8.5.0、QcomAudio 2.4.28.0、QcomCamera 4.4.18.0 四项；DISM `rc=0`，Windows 登录后 `pnputil /install` 绑定完成，活跃版本逐项核对一致。细节见 [21](21-v103-direct64.md)

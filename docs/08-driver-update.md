@@ -92,6 +92,7 @@ dism /English /Image:W:\ /ScratchDir:W:\WinSheng\PeScratch ^
 | v1.9.2-hotfix3 | `66404f54…` | WinPE 部署修复（`--fix-disk` after set-id/rescan、DISM ScratchDir/LogPath 移出内存盘、移除 wpeinit）；`findstr` 缺失预检修复；NanosicKeyboard 2.8.3.0、NovatekTouch、ShengControlCenter 288Hz；**指纹 1.0.49 仍损坏 → 保持 1.0.46.0** |
 | v2.1.4.2 | `f6e58f04…` | USB HID 误复位修正；N-7 96 项 GPT；三种 UEFI + Adreno740 重编；CPU 反馈/Android USB；**指纹改用上游 1.0.50.5**；合并 QcomBt7850 2.1.10.0 |
 | 2026-12-28 桌面包 | `f08e3842…` | 新版 SMBIOS 板载设备/内存/面板信息（仅 `SmBiosTableDxe` 变化）；12 GB FD `f08e3842…`、16 GB FD `60f76d40…`；**kShimC-3OS 已内嵌 16 GB 新版 UEFI**，见 [20](20-uefi-kshimc3os-merge.md) |
+| v1.0.3（2026-12-30） | `095336cb…` | Adreno740 **2.19.44.0**、NanosicKeyboard **2.8.5.0**、QcomAudio **2.4.28.0**、QcomCamera **4.4.18.0**；12 GB FD `095336cb…`、16 GB FD `306cce92…`；**SGVR 改为 64 MiB**，kShimC-3OS 已内嵌无第二层菜单的直启构建，见 [21](21-v103-direct64.md) |
 
 本仓库的 16GB 合并镜像：
 v1.1.0 / v1.1.2 → `4918fd74…`，v1.1.10 → `6d647f9e…`。

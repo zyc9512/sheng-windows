@@ -251,7 +251,7 @@ def check_getvar_all_no_foreign_parts(
     if rc != 0:
         raise RuntimeError(f"'fastboot getvar all' failed unexpectedly (rc={rc}): {combined}")
 
-    allowed_names = OFFICIAL_LUN0_NAMES | KNOWN_STOCK_NON_LUN0_NAMES | {"windata"}
+    allowed_names = OFFICIAL_LUN0_NAMES | KNOWN_STOCK_NON_LUN0_NAMES
     if allow_dual:
         allowed_names |= set(DUAL_PART_NAMES)
     parsed_sizes: dict[str, int] = {}

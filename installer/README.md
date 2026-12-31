@@ -34,3 +34,10 @@
 - `generate_payload.py` / `install.bat` 换到 v2.1.4.2 基线（上游已自带 pe_guard、no-findstr、PE 审计、OpenCL）
 - 保留汉化、2 项引导方案、自定义 GPT 补丁（`restore_android.py` 允许 `windata`；`gen_dual_gpt.py` winstage 10 GiB + userdata 对齐放宽）
 - 指纹不再覆盖：使用上游 `FpcFingerprint/` 1.0.50.5
+
+## 2026-12-31：升级到 v1.0.3 基线
+
+- `installer-pack/` 其余文件（`dist/`、`scripts/`、`installer/`）整体换为 v1.0.3 基线；`pe_guard.py` 与上一版一致。
+- 重新叠加本地兼容：`gen_dual_gpt.py` 允许 winstage 9 GiB 或 10 GiB 并放宽 userdata 对齐；`restore_android.py` 允许 `windata`；`WinShengInit.ps1` 重新植入 OEM 设备图块（STEP5H）。
+- `install.bat` / `generate_payload.py` 使用 v1.0.3 上游原版（已自带双语菜单与 `--flash-uefi` 选项），不再手工汉化覆盖；中文入口由安装包根目录的 `INSTALL-WINDOWS.bat` 提供。
+- `dist/` 963 项 SHA-256 已逐项核对；驱动签名证书仍为 `ZnCl2-Juenfy`（DER SHA-256 `630efacdf2d96979c2c1cf6444e56a051f6e55f030808beae80154a011fffcfd`）。
