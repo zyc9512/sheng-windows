@@ -9,8 +9,8 @@
 
 | 包 | 用途 | 大小 | sha256 |
 |---|---|---|---|
-| [sheng-boot-flasher-v1.0.3-zh.zip](https://github.com/zyc9512/sheng-windows/releases/tag/v1.0.3-zh-split/download/v1.0.3-zh-split/sheng-boot-flasher-v1.0.3-zh.zip) | **只换开机菜单**：官方 Sharky / kShimC，8/12/16 GB；kShimC-3OS 内嵌 v1.0.3 2026-12-30 UEFI 直启构建（64 MiB SGVR） | 216.4 MiB | `c7c5fc41f404949dcca47601ae2ecbc822e7b552b8d3c55f42281d6b9686c516` |
-| [sheng-windows-installer-v1.0.3-zh.zip](https://github.com/zyc9512/sheng-windows/releases/tag/v1.0.3-zh-split/download/v1.0.3-zh-split/sheng-windows-installer-v1.0.3-zh.zip) | **只装/更新 Windows**：汉化入口 + v1.0.3 驱动/工具 + OEM 设备图 | 362.3 MiB | `d5754192cc95d381cef3a261521912cf0e51586fa796056ab8ea931335ff22e2` |
+| [sheng-boot-flasher-v1.0.3-zh.zip](https://github.com/zyc9512/sheng-windows/releases/download/v1.0.3-zh-split-r1/sheng-boot-flasher-v1.0.3-zh.zip) | **只换开机菜单**：官方 Sharky / kShimC，8/12/16 GB；kShimC-3OS 内嵌 v1.0.3 2026-12-30 UEFI 直启构建（64 MiB SGVR） | 220.0 MiB | `4cfde974886ca5a7087d864b061f75f471f475b7671cff29a55e42c82e592b88` |
+| [sheng-windows-installer-v1.0.3-zh.zip](https://github.com/zyc9512/sheng-windows/releases/download/v1.0.3-zh-split-r1/sheng-windows-installer-v1.0.3-zh.zip) | **只装/更新 Windows**：汉化入口 + v1.0.3 驱动/工具 + OEM 设备图 | 292.2 MiB | `84f629cf06bbcf1f9e83738ec5a478b026389d7fe9bfb95f8273c46f0dbf4dc5` |
 
 安装器流程（引导方案在单双系统之后，内存只问一次）：
 
@@ -22,9 +22,8 @@
 5) 按提示选择 ISO
 ```
 
-- v2.1.4.2 上游：USB HID 链路误复位修正、N-7 96 项 GPT 兼容、直供电触发、三种容量 UEFI + Adreno740 重编
-- **指纹**：上游已修复（1.0.50.5，Engine 9,160 B 为有效 ARM64 PE），本包直接使用上游 `FpcFingerprint/`，不再用 1.0.46.0 覆盖
-- **QcomBt7850 2.1.10.0**：合并自 `zyc9512/SharkyWoA-sheng` 的 `bt-v2.1.10.0`（CPU 占用修复）
+- **v1.0.3** 使用 ZnCl2-Juenfy 测试签名原包，指纹 1.0.50.6、蓝牙 2.1.7.1，未混入旧分支的 2.1.10.0。
+- **三系统勿用 PC 安装器更新**：可能重建 ESP 或替换菜单。只更新驱动见 [21](21-v103-direct64.md)。引导包仅更新选项 3，其他选项仍用旧镜像。
 - 自定义 GPT 兼容补丁（`windata`、winstage 10 GiB、userdata `0x2F3900`）与 OEM 注入保留
 - UEFI：v1.0.3 为 `bdd677db…` / `b5b7ad47…` / `4138b4e4…`（启动镜像）及 `a7377408…` / `095336cb…` / `306cce92…`（FD）；kShimC-3OS 已内嵌 16 GB 直启构建（64 MiB SGVR），见 [21](21-v103-direct64.md)
 
@@ -239,7 +238,7 @@ fastboot --set-active=b
 | 生效方案 | **C. kShimC-3OS 三系统扩展** |
 | `boot_a` | kShimC-3OS（v1.0.3 16 GB UEFI 直启构建，64 MiB SGVR，无第二层菜单） |
 | UEFI sha256 | `306cce921235a804ca1433c5b5515793e7f8a38ef0619d993c8c2c0a1bb2bed8`（官方 FD）；内嵌直启 FD `f78c162a292b3f6d131a04c5af61a3e20743ae19c75b5b0abd2adb4b6388fd6b` |
-| 分区 | userdata 583.12 GiB / windata 250 GiB / winesp 300 MiB / winstage 10 GiB / win11 128 GiB |
+| 分区 | unixnu 250 GiB / windata 120 GiB / winesp 300 MiB / winstage 10 GiB / win11 约 80 GiB |
 | 驱动 | v1.0.3 桌面包（Adreno740 2.19.44.0 / NovatekTouch 2.4.16.0 / NanosicKeyboard 2.8.5.0 / QcomAudio 2.4.28.0 / QcomCamera 4.4.18.0 / FPC1553 1.0.50.6） |
 
 ---

@@ -1,0 +1,28 @@
+用法  install.bat [选项] 或 bash installer/install.sh [选项]
+  --lang zh|en              简体中文或英文，交互模式下默认询问
+  --release-dir <目录>       完整解压的发布包目录
+  --action install|update-drivers|restore-android
+                            全新安装、更新驱动与 UEFI、从双系统恢复安卓
+  --update-drivers          等同于 --action update-drivers
+  --restore-android         等同于 --action restore-android，删除全部 Windows 数据
+  --ram 8|12|16             平板实际内存容量，单位 GB
+  --mode dual|single        双系统或 Windows 单系统。单系统会擦除 super 和 rescue
+  --win-gb <容量>            双系统 Windows 分区大小，至少 32 GB，默认 64 GB
+  --repartition yes|no      双系统全新安装默认重新分区，清空安卓用户数据
+  --wipe-userdata yes|no    清空安卓 userdata 和 metadata，重新分区时必须为 yes，恢复安卓时默认 no
+  --user <用户名>            Windows 本地管理员，默认 sheng
+  --pass <密码>              留空启用无密码自动登录
+  --iso <路径>               本地 Windows 11 ARM64 ISO
+  --download-iso            从微软下载美式英语版 ISO
+  --index <序号>             Windows 版本索引，默认自动选择
+  --uefi <路径>              指定 UEFI 镜像
+  --flash-uefi dualboot|auto|legacy-slot|no
+                            单槽启动菜单、原地更新、旧双槽模式（仅全新安装）、仅临时启动
+  --confirm-single-boot     非交互模式确认擦除 super 和 rescue
+  --confirm-legacy-slot     非交互模式确认活动槽为原厂 HyperOS
+  --boot-restore keep|switch-slot|flash
+                            恢复安卓时保留启动分区、切换槽位或刷回原厂 boot.img
+  --stock-boot <路径>        与当前 HyperOS 匹配的原厂 boot.img，隐含 flash
+  --backup-gpt <路径>        可选的原厂 gpt_both0.bin 备份
+  --non-interactive         不询问，使用参数或默认值。未指定语言时使用英文
+  --dry-run                 仅生成并验证文件，不刷写设备

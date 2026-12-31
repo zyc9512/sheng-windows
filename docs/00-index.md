@@ -76,7 +76,7 @@ C. 引导方案
 | `SILICIUM_UEFI_12GB.fd` | `095336cb790ddbaa91314e4e1c11a101f5642136b2042139c380fa2e1b2ffce4` |
 | `UEFI-sheng-16gb.img`（官方） | `4138b4e4606a7aaf150777054cf2f0bb515e73e1d64f04e34a859fa3b3a6ca95` |
 | `SILICIUM_UEFI_16GB.fd`（官方） | `306cce921235a804ca1433c5b5515793e7f8a38ef0619d993c8c2c0a1bb2bed8` |
-| `BootShim.Dualboot.bin` | `bdce7741283ea1cd50be2fd7390ef49fcac28014d26d3af1e34fae50146e04bd` |
+| `BootShim.Dualboot.bin` | `e73bbbf42dfb2f310af0f3865786828ea5226c08b94d073600822c677ddfffa5` |
 | `fpcsheng.elf`（指纹固件） | `4ea53ef678132a0114b6c1d276b8d526fff4ba0d9f7bb798505477984b70d88b` |
 
 > 16 GB 机型自 v1.7.4 起由官方直接提供 FD，无需再手工合并静态表（旧方案见 [06](06-16gb-uefi.md)）。

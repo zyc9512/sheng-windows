@@ -1,0 +1,4 @@
+选择语言 / Select language
+  1. 简体中文
+  2. English
+  Q. 退出 / Quit

@@ -2,9 +2,9 @@
 
 ## 2026-12-31 · 同步 v1.0.3（64 MiB SGVR 直启构建）并发布双包
 
-- 新增 Release [`v1.0.3-zh-split`](https://github.com/zyc9512/sheng-windows/releases/tag/v1.0.3-zh-split)：
-  - `sheng-windows-installer-v1.0.3-zh.zip`，379,842,147 B（362.3 MiB），sha256 `d5754192cc95d381cef3a261521912cf0e51586fa796056ab8ea931335ff22e2`
-  - `sheng-boot-flasher-v1.0.3-zh.zip`，226,867,093 B（216.4 MiB），sha256 `c7c5fc41f404949dcca47601ae2ecbc822e7b552b8d3c55f42281d6b9686c516`
+- 新增 Release [`v1.0.3-zh-split-r1`](https://github.com/zyc9512/sheng-windows/releases/tag/v1.0.3-zh-split-r1)：
+  - `sheng-windows-installer-v1.0.3-zh.zip`，306,342,866 B（292.2 MiB），sha256 `84f629cf06bbcf1f9e83738ec5a478b026389d7fe9bfb95f8273c46f0dbf4dc5`
+  - `sheng-boot-flasher-v1.0.3-zh.zip`，230,679,860 B（220.0 MiB），sha256 `4cfde974886ca5a7087d864b061f75f471f475b7671cff29a55e42c82e592b88`
 - v1.0.3 驱动：Adreno740 2.19.44.0、NanosicKeyboard 2.8.5.0、QcomAudio 2.4.28.0、QcomCamera 4.4.18.0；
   963 项 `SHA256SUMS` 逐项通过，签名仍为 `ZnCl2-Juenfy`（`630efacd…`）。
 - UEFI 2026-12-30：16 GB 官方 FD `306cce92…`、12 GB FD `095336cb…`；SGVR 由 128 MiB 改为 **64 MiB**。
